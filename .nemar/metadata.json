@@ -1,0 +1,78 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Colin W. Hoy": {},
+    "Anas Khan": {
+      "orcid": "0000-0003-3299-2983"
+    }
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.15795023",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1016/j.isci.2025.113375",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000625",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000625",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Stroop task intracranial recordings, medial and lateral prefrontal cortex (Khan, Hoy et al. 2025, zenodo 15795023)",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "resource_type_specific": "iEEG Dataset",
+  "sizes": [
+    "6.74 GB (47 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk"
+  ],
+  "description": "Intracranial EEG recordings from 23 epilepsy patients (UC Irvine and CPMC) performing a Stroop task, with coverage of medial and lateral prefrontal cortex. The data accompany a study of proactive and reactive cognitive control dynamics. Each patient is provided as one continuous BrainVision-formatted run, with line-noise filtering as the only preprocessing, totaling about 7.1 hours of recording. Event markers and contact coordinates are not part of the public release.",
+  "methods_description": "Data are FieldTrip raw structures (one continuous segment per patient) converted to continuous BrainVision files. The authors applied line-noise band-stop filtering and no other transform; signals are zero-mean voltage traces with units written as uV.",
+  "keywords": [
+    {
+      "term": "intracranial EEG"
+    },
+    {
+      "term": "Stroop task"
+    },
+    {
+      "term": "cognitive control"
+    },
+    {
+      "term": "Prefrontal Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
+    },
+    {
+      "term": "electrocorticography"
+    },
+    {
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
+    }
+  ],
+  "source_hash": "bbbf44053ea278a9b360f89eeb4fd34f52b8ce7fe40a4797570ddacfb0036db4"
+}
