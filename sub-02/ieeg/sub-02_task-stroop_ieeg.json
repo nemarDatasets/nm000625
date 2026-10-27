@@ -1,0 +1,40 @@
+{
+  "TaskName": "stroop",
+  "TaskDescription": "Stroop-type cognitive control task (proactive/reactive control; Khan, Hoy et al. 2025). Event markers are not part of the public release.",
+  "Instructions": "n/a",
+  "SamplingFrequency": 1000.0,
+  "PowerLineFrequency": 60,
+  "SoftwareFilters": {
+    "bandstop": {
+      "frequencies_hz": [
+        [
+          59.0,
+          119.0,
+          179.0,
+          239.0,
+          299.0
+        ],
+        [
+          61.0,
+          121.0,
+          181.0,
+          241.0,
+          301.0
+        ]
+      ]
+    }
+  },
+  "RecordingType": "continuous",
+  "RecordingDuration": 1310.001,
+  "SEEGChannelCount": 58,
+  "ECOGChannelCount": 0,
+  "EEGChannelCount": 0,
+  "EOGChannelCount": 0,
+  "ECGChannelCount": 0,
+  "EMGChannelCount": 0,
+  "MiscChannelCount": 0,
+  "TriggerChannelCount": 0,
+  "iEEGReference": "as released (58 of 58 labels contain '-', i.e. bipolar pairs)",
+  "iEEGGround": "n/a",
+  "ElectricalStimulation": false
+}

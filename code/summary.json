@@ -1,0 +1,17 @@
+{
+  "rt_all": true,
+  "n_runs_report": 23,
+  "hours_report": 7.096673888888889,
+  "union_hours": null,
+  "new_subjects": null,
+  "new_union_hours": null,
+  "new_file_hours": null,
+  "n_subjects": 23,
+  "n_recordings": 23,
+  "recording_types": [
+    "continuous"
+  ],
+  "dropped_work_files": [],
+  "source_draft": "work/find9/lit/hoy-stroop/bids_draft",
+  "staged_by": "harness/dep1027lit_stage.py"
+}

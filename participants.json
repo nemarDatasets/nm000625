@@ -1,0 +1,15 @@
+{
+  "species": {
+    "Description": "species"
+  },
+  "source_code": {
+    "Description": "site/patient code from the release file name (IR = UC Irvine, CP = CPMC); not an identifier of the person"
+  },
+  "n_channels": {
+    "Description": "channels"
+  },
+  "duration_s": {
+    "Description": "recording length",
+    "Units": "s"
+  }
+}
