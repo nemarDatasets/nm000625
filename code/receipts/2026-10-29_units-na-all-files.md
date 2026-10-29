@@ -1,11 +1,13 @@
-# Receipt: channels.tsv units n/a for IR67, IR82 and IR84
+# Receipt: channels.tsv units n/a in all 23 files
 
-**Claim**: no release file states the unit of the 23 recordings. In IR67, IR82 and IR84 (sub-16, sub-21, sub-22) the
-stored numbers are about 10^6 smaller than in the other 20 files, which channels.tsv labels uV, so their 253 rows get
-units n/a. V is not claimed: the only V found is the `chanunit` of the Hoy et al. (2023) electrode files, which is V
-for all 10 of that release's participants, whatever the scale of their signals.
+**Claim**: no release file states the unit of the 23 recordings, so all 1768 channels.tsv rows (23 of 23 files) get
+units n/a ("unit not stated"), and `code/convert_hoy.py` writes n/a in channels.tsv and the `.vhdr` headers. The stored
+numbers are not on one scale: in IR67, IR82 and IR84 (sub-16, sub-21, sub-22) they are about 10^6 smaller than in the
+other 20 files. V is not claimed: the only V found is the `chanunit` of the Hoy et al. (2023) electrode files, which is
+V for all 10 of that release's participants, whatever the scale of their signals.
 
-**PR**: nemarDatasets/nm000625, data commit 1a36de61f09e3696397d5efe1d2f3eadabbfe0de (this receipt is the next commit).
+**PR**: nemarDatasets/nm000625#1, data commit c08659b9670089ffc76ff79a93390885867fd215 (this receipt is the next
+commit). It replaces the receipt for IR67, IR82 and IR84 only (`2026-10-29_units-na-ir67-ir82-ir84`, commit a08ffbe).
 
 ## Source
 
@@ -19,17 +21,18 @@ for all 10 of that release's participants, whatever the scale of their signals.
   paper were not re-read for this receipt.
 - Related release: Zenodo 10023443 (Hoy et al. 2023, Nat Commun, doi:10.1038/s41467-023-44248-1),
   `asymmetric_RPE_paper_data/<code>/05_recon/<code>_elec_main_ft_mni_v_Dx_final.mat` and
-  `02_preproc/<code>_preproc_main_ft.mat` for its 10 participants, extracted from `asymmetric_RPE_paper_data.tar.gz`
-  (archive not kept); sha256 below. 7 of its participants are also in nm000625 (README).
-- Converter at main, `code/convert_hoy.py`: writes every file with header unit `uV` (l. 74) and channels.tsv `uV`,
-  "units assumed uV" (l. 79). At the PR head it writes `n/a` and "unit not stated" for IR67, IR82 and IR84.
+  `02_preproc/<code>_preproc_main_ft.mat` for its 10 participants; sha256 below. 7 of its participants are also in
+  nm000625 (README).
+- Converter: at main, `code/convert_hoy.py` writes header unit `uV` and channels.tsv `uV` ("units assumed uV") for every
+  file; at the data commit it writes `unit="n/a"` once and `"uV"` nowhere (counted by the script).
 
 ## Method
 
 - h5py 3.16.0 reads the FieldTrip files; the `.eeg` is read as little-endian float32, multiplexed.
-- Per recording: header unit (`[Channel Infos]`), channels.tsv `units` at main and at the head (all other columns
-  compared); float32(`data.trial{1}`) == stored; `data.label` == channels.tsv names == header names; median over
-  channels of each channel's standard deviation of the stored numbers (no unit applied).
+- Per recording: header unit (`[Channel Infos]`), channels.tsv `units` at main and at the data commit, rows that differ,
+  and all other columns compared (only `units` and `description` may differ); float32(`data.trial{1}`) == stored;
+  `data.label` == channels.tsv names == header names; median over channels of each channel's standard deviation of the
+  stored numbers (no unit applied).
 - Every group/dataset name anywhere in each file (all `cfg.previous` levels and `#refs#`) checked against
   `unit|scale|gain|calib|resolution|amplif|^hdr$`, and every char value against
   `µV|uV|mV|nV|V|volts?|microvolts?|millivolts?` (whole value, case-insensitive). Where a file has `data.hdr`, the
@@ -39,35 +42,38 @@ for all 10 of that release's participants, whatever the scale of their signals.
 
 ## Result
 
-| subject | source file | channels | .vhdr unit (main) | channels.tsv units main | channels.tsv units head | other columns head == main | vhdr+eeg+tsv == main | float32(source) == stored | labels == channels.tsv | median channel SD (stored numbers) | unit-like fields in .mat | unit strings in .mat | hdr chanunit (released channels) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| sub-01 | CP24_preproc_main_ft.mat | 59 | uV | uV | uV | True | True | True | True | 42 | chanunit, hdr | uV | unknown (59); not released: EEG Mark1: uV, EEG Mark2: uV |
-| sub-02 | IR21_preproc_main_ft.mat | 58 | uV | uV | uV | True | True | True | True | 13 | none | none | no hdr |
-| sub-03 | IR27_preproc_main_ft.mat | 62 | uV | uV | uV | True | True | True | True | 19 | none | none | no hdr |
-| sub-04 | IR31_preproc_main_ft.mat | 50 | uV | uV | uV | True | True | True | True | 25 | none | none | no hdr |
-| sub-05 | IR32_preproc_main_ft.mat | 110 | uV | uV | uV | True | True | True | True | 38 | none | none | no hdr |
-| sub-06 | IR35_preproc_main_ft.mat | 59 | uV | uV | uV | True | True | True | True | 29 | none | none | no hdr |
-| sub-07 | IR37_preproc_main_ft.mat | 91 | uV | uV | uV | True | True | True | True | 27 | none | none | no hdr |
-| sub-08 | IR39_preproc_main_ft.mat | 47 | uV | uV | uV | True | True | True | True | 24 | none | none | no hdr |
-| sub-09 | IR41_preproc_main_ft.mat | 84 | uV | uV | uV | True | True | True | True | 43 | none | none | no hdr |
-| sub-10 | IR48_preproc_main_ft.mat | 79 | uV | uV | uV | True | True | True | True | 28 | none | none | no hdr |
-| sub-11 | IR52_preproc_main_ft.mat | 81 | uV | uV | uV | True | True | True | True | 25 | none | none | no hdr |
-| sub-12 | IR54_preproc_main_ft.mat | 54 | uV | uV | uV | True | True | True | True | 36 | none | none | no hdr |
-| sub-13 | IR57_preproc_main_ft.mat | 79 | uV | uV | uV | True | True | True | True | 29 | none | none | no hdr |
-| sub-14 | IR61_preproc_main_ft.mat | 32 | uV | uV | uV | True | True | True | True | 21 | none | none | no hdr |
-| sub-15 | IR65_preproc_main_ft.mat | 59 | uV | uV | uV | True | True | True | True | 14 | none | none | no hdr |
-| sub-16 | IR67_preproc_main_ft.mat | 105 | uV | uV | n/a | True | True | True | True | 1.7e-05 | none | none | no hdr |
-| sub-17 | IR68_preproc_main_ft.mat | 62 | uV | uV | uV | True | True | True | True | 24 | none | none | no hdr |
-| sub-18 | IR72_preproc_main_ft.mat | 133 | uV | uV | uV | True | True | True | True | 21 | none | none | no hdr |
-| sub-19 | IR74_preproc_main_ft.mat | 94 | uV | uV | uV | True | True | True | True | 28 | none | none | no hdr |
-| sub-20 | IR79_preproc_main_ft.mat | 137 | uV | uV | uV | True | True | True | True | 23 | none | none | no hdr |
-| sub-21 | IR82_preproc_main_ft.mat | 36 | uV | uV | n/a | True | True | True | True | 1.8e-05 | none | none | no hdr |
-| sub-22 | IR84_preproc_main_ft.mat | 112 | uV | uV | n/a | True | True | True | True | 1.3e-05 | none | none | no hdr |
-| sub-23 | IR85_preproc_main_ft.mat | 85 | uV | uV | uV | True | True | True | True | 19 | none | none | no hdr |
+| subject | source file | channels | .vhdr unit (main) | channels.tsv units main | channels.tsv units head | rows changed | other columns head == main | vhdr+eeg+tsv == main | float32(source) == stored | labels == channels.tsv | median channel SD (stored numbers) | unit-like fields in .mat | unit strings in .mat | hdr chanunit (released channels) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sub-01 | CP24_preproc_main_ft.mat | 59 | uV | uV | n/a | 59 | True | True | True | True | 42 | chanunit, hdr | uV | unknown (59); not released: EEG Mark1: uV, EEG Mark2: uV |
+| sub-02 | IR21_preproc_main_ft.mat | 58 | uV | uV | n/a | 58 | True | True | True | True | 13 | none | none | no hdr |
+| sub-03 | IR27_preproc_main_ft.mat | 62 | uV | uV | n/a | 62 | True | True | True | True | 19 | none | none | no hdr |
+| sub-04 | IR31_preproc_main_ft.mat | 50 | uV | uV | n/a | 50 | True | True | True | True | 25 | none | none | no hdr |
+| sub-05 | IR32_preproc_main_ft.mat | 110 | uV | uV | n/a | 110 | True | True | True | True | 38 | none | none | no hdr |
+| sub-06 | IR35_preproc_main_ft.mat | 59 | uV | uV | n/a | 59 | True | True | True | True | 29 | none | none | no hdr |
+| sub-07 | IR37_preproc_main_ft.mat | 91 | uV | uV | n/a | 91 | True | True | True | True | 27 | none | none | no hdr |
+| sub-08 | IR39_preproc_main_ft.mat | 47 | uV | uV | n/a | 47 | True | True | True | True | 24 | none | none | no hdr |
+| sub-09 | IR41_preproc_main_ft.mat | 84 | uV | uV | n/a | 84 | True | True | True | True | 43 | none | none | no hdr |
+| sub-10 | IR48_preproc_main_ft.mat | 79 | uV | uV | n/a | 79 | True | True | True | True | 28 | none | none | no hdr |
+| sub-11 | IR52_preproc_main_ft.mat | 81 | uV | uV | n/a | 81 | True | True | True | True | 25 | none | none | no hdr |
+| sub-12 | IR54_preproc_main_ft.mat | 54 | uV | uV | n/a | 54 | True | True | True | True | 36 | none | none | no hdr |
+| sub-13 | IR57_preproc_main_ft.mat | 79 | uV | uV | n/a | 79 | True | True | True | True | 29 | none | none | no hdr |
+| sub-14 | IR61_preproc_main_ft.mat | 32 | uV | uV | n/a | 32 | True | True | True | True | 21 | none | none | no hdr |
+| sub-15 | IR65_preproc_main_ft.mat | 59 | uV | uV | n/a | 59 | True | True | True | True | 14 | none | none | no hdr |
+| sub-16 | IR67_preproc_main_ft.mat | 105 | uV | uV | n/a | 105 | True | True | True | True | 1.7e-05 | none | none | no hdr |
+| sub-17 | IR68_preproc_main_ft.mat | 62 | uV | uV | n/a | 62 | True | True | True | True | 24 | none | none | no hdr |
+| sub-18 | IR72_preproc_main_ft.mat | 133 | uV | uV | n/a | 133 | True | True | True | True | 21 | none | none | no hdr |
+| sub-19 | IR74_preproc_main_ft.mat | 94 | uV | uV | n/a | 94 | True | True | True | True | 28 | none | none | no hdr |
+| sub-20 | IR79_preproc_main_ft.mat | 137 | uV | uV | n/a | 137 | True | True | True | True | 23 | none | none | no hdr |
+| sub-21 | IR82_preproc_main_ft.mat | 36 | uV | uV | n/a | 36 | True | True | True | True | 1.8e-05 | none | none | no hdr |
+| sub-22 | IR84_preproc_main_ft.mat | 112 | uV | uV | n/a | 112 | True | True | True | True | 1.3e-05 | none | none | no hdr |
+| sub-23 | IR85_preproc_main_ft.mat | 85 | uV | uV | n/a | 85 | True | True | True | True | 19 | none | none | no hdr |
 
-Median channel standard deviation of the stored numbers: 1.3e-05 to 1.8e-05 in IR67, IR82 and IR84; 13 to 43 in the
-other 20 files. The only unit-like content is CP24's `data.hdr` (header of its raw 89-channel recording): `chanunit`
+channels.tsv rows changed head vs main: 1768 of 1768; head code/convert_hoy.py: unit="n/a" x1, "uV" x0
+
+No file has a unit, scale or gain field, except CP24's `data.hdr` (header of its raw 89-channel recording): `chanunit`
 `unknown` for all 59 released channels, `uV` only for two channels not in the release (`EEG Mark1`, `EEG Mark2`).
+Median channel standard deviation of the stored numbers: 1.3e-05 to 1.8e-05 in IR67, IR82 and IR84; 13 to 43 in the
+other 20 files.
 
 Hoy et al. 2023 release (Zenodo 10023443):
 
@@ -86,7 +92,7 @@ Hoy et al. 2023 release (Zenodo 10023443):
 
 `chanunit` is V for all 10 participants: for the 5 on the larger scale (CP24, IR57, IR66, IR68, IR74) as for the 5 on
 the smaller one (IR67, IR84, IR85, IR87, IR94). IR85 is on the smaller scale there and on the larger one in nm000625.
-IR82 is not in that release. So that field does not document V for IR67, IR82 or IR84, and n/a is used.
+IR82 is not in that release. So that field does not document V, and n/a is used.
 
 sha256 of the source files read:
 - CP24_preproc_main_ft.mat 5d66b5b131d5cb29bf19683518d24510e58e48ce9eda1a934d63ff981c3bf142
@@ -133,8 +139,9 @@ sha256 of the source files read:
 - IR94/05_recon/IR94_elec_main_ft_mni_v_Dx_final.mat e082727d2043033ac50f8b9395623cf1cf97e22d4919a3f4135a353230928517
 - IR94/02_preproc/IR94_preproc_main_ft.mat bfa0b3216923fe55c6aa73ff055cf67ed6be88405e3379a80ed329b904f871b2
 
-**Coverage**: 23 of 23 recordings (1768 of 1768 channels.tsv rows, 253 changed), 23 of 23 release files, 10 of 10
+**Coverage**: 23 of 23 recordings (1768 of 1768 channels.tsv rows, all changed), 23 of 23 release files, 10 of 10
 participants of the related release (elec and preprocessed files).
 
-Reproduce: `python code/receipts/2026-10-29_units-na-ir67-ir82-ir84.py <nm000625 root> <nm000625 git clone>
-<Zenodo 15795023 dir> <asymmetric_RPE_paper_data dir>` (Slurm job 14028099, Python 3.12.15, numpy 2.5.4, h5py 3.16.0).
+Reproduce: `python code/receipts/2026-10-29_units-na-all-files.py <nm000625 root> <nm000625 git clone>
+<Zenodo 15795023 dir> <asymmetric_RPE_paper_data dir>`, with the clone at the data commit (Slurm job 14043436,
+Python 3.12.15, numpy 2.5.4, h5py 3.16.0).

@@ -1,6 +1,6 @@
-"""Receipt: channels.tsv units n/a for IR67, IR82 and IR84 (nm000625).
+"""Receipt: channels.tsv units n/a in all 23 files (nm000625).
 
-Usage: python 2026-10-29_units-na-ir67-ir82-ir84.py <nm000625 root> <nm000625 git clone> <Zenodo 15795023 dir> <Hoy 2023 dir>
+Usage: python 2026-10-29_units-na-all-files.py <nm000625 root> <nm000625 git clone> <Zenodo 15795023 dir> <Hoy 2023 dir>
 
 <nm000625 root> holds origin/main with the annexed .vhdr/.eeg fetched, <nm000625 git clone> has origin/main and the
 PR branch checked out, <Zenodo 15795023 dir> holds the 23 <code>_preproc_main_ft.mat files, <Hoy 2023 dir> is the
@@ -116,12 +116,12 @@ def main() -> None:
     codes = {r["participant_id"]: r["source_code"]
              for r in tsv(git(clone, "show", f"{REF}:participants.tsv").decode())}
     cols = ["subject", "source file", "channels", ".vhdr unit (main)", "channels.tsv units main", "channels.tsv units head",
-            "other columns head == main", "vhdr+eeg+tsv == main", "float32(source) == stored", "labels == channels.tsv",
+            "rows changed", "other columns head == main", "vhdr+eeg+tsv == main", "float32(source) == stored", "labels == channels.tsv",
             "median channel SD (stored numbers)", "unit-like fields in .mat", "unit strings in .mat",
             "hdr chanunit (released channels)"]
     print("| " + " | ".join(cols) + " |")
     print("|---" * len(cols) + "|")
-    sums, sd_by_code = [], {}
+    sums, sd_by_code, n_rows, n_changed = [], {}, 0, 0
     for sub, code in codes.items():
         stem = f"{sub}/ieeg/{sub}_task-stroop"
         names, units, nch = header(root / f"{stem}_ieeg.vhdr")
@@ -130,6 +130,8 @@ def main() -> None:
         others = all({k: v for k, v in a.items() if k not in ("units", "description")}
                      == {k: v for k, v in b.items() if k not in ("units", "description")}
                      for a, b in zip(main_tsv, head_tsv)) and len(main_tsv) == len(head_tsv)
+        changed = sum(a != b for a, b in zip(main_tsv, head_tsv))
+        n_rows, n_changed = n_rows + len(head_tsv), n_changed + changed
         files_main = all(same_as_main(root, clone, f"{stem}{s}") for s in ("_ieeg.vhdr", "_ieeg.eeg", "_channels.tsv"))
         src = zen / f"{code}_preproc_main_ft.mat"
         sums.append((src.name, digest(src)))
@@ -147,10 +149,14 @@ def main() -> None:
         sd_by_code[code] = sd
         row = [sub, src.name, nch, ", ".join(sorted(set(units))),
                ", ".join(sorted({r["units"] for r in main_tsv})), ", ".join(sorted({r["units"] for r in head_tsv})),
-               others, files_main, identical, labels == [r["name"] for r in main_tsv] == names,
+               changed, others, files_main, identical, labels == [r["name"] for r in main_tsv] == names,
                f"{sd:.2g}", ", ".join(fields) or "none", ", ".join(strings) or "none", units_hdr]
         print("| " + " | ".join(map(str, row)) + " |", flush=True)
 
+    converter = git(clone, "show", "HEAD:code/convert_hoy.py").decode()
+    na, uv = 'unit="n/a"', '"uV"'
+    print(f"\nchannels.tsv rows changed head vs main: {n_changed} of {n_rows}; "
+          f"head code/convert_hoy.py: {na} x{converter.count(na)}, {uv} x{converter.count(uv)}")
     print("\nHoy et al. 2023 release (Zenodo 10023443): FieldTrip elec files and preprocessed signals\n")
     cols = ["participant", "elec unit", "elec chanunit", "elec chantype", "Hoy preproc median channel SD (stored numbers)",
             "nm000625 median channel SD (stored numbers)"]
