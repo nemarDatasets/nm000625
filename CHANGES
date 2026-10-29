@@ -1,2 +1,2 @@
 1.0.0 2026-10-29
-  - channels.tsv units uV -> n/a for IR67, IR82 and IR84 (sub-16, sub-21, sub-22; 253 rows): their stored numbers are about 1e6 smaller than in the other 20 files and no source states a unit. README Units section; code/convert_hoy.py writes n/a in their channels.tsv and .vhdr headers (the annexed headers keep uV until regenerated).
+  - channels.tsv units uV -> n/a in all 23 files (1768 rows): no release file states a unit, and IR67, IR82 and IR84 (sub-16, sub-21, sub-22) store numbers about 1e6 smaller than the other 20. README Units section; code/convert_hoy.py writes n/a in channels.tsv and the .vhdr headers (the annexed headers keep uV until regenerated).
