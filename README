@@ -5,9 +5,21 @@ Source: zenodo record 15795023 "PRJ_Stroop Data" (CC-BY-4.0), 23 files <patient>
 from UC Irvine (IR) and CPMC (CP)). Written as one continuous run per patient, channel labels as released.
 
 Preprocessing by the authors (FieldTrip cfg in each file): line-noise band-stop filtering; no other transform. The
-signals are zero-mean voltage traces (not envelopes). Units are not stated; written as uV. Event markers / trial timing
+signals are zero-mean voltage traces (not envelopes). Units are not stated; written as uV except in 3 files (see Units). Event markers / trial timing
 are not part of the public release, so no events.tsv is provided. No contact coordinates are released.
 Total duration 7.097 h.
+
+## Units
+The release files state no unit: none of the 23 files has a unit, scale or gain field, except that CP24's file keeps
+the header of its raw recording, which gives `chanunit` `unknown` for all 59 released channels. 20 files are written as
+uV, an assumption of the conversion. In IR67, IR82 and IR84 (sub-16, sub-21, sub-22) the stored numbers are about 10^6
+smaller (median channel standard deviation 1.3e-05 to 1.8e-05, against 13 to 43 in the other 20 files), so these three
+have unit n/a in channels.tsv. The FieldTrip electrode files of the related Hoy et al. (2023) release (Zenodo 10023443)
+set `chanunit` V for all 10 of its participants, IR67 and IR84 included, but also for the 5 whose signals there are on
+the larger scale, so that field does not establish V; IR85 is on the smaller scale there and on the larger one here,
+and IR82 is not in that release. The `.vhdr` headers of the three files still declare uV, so MNE scales them by 1e-6,
+until they are regenerated with `code/convert_hoy.py`, which writes n/a.
+Receipt: `code/receipts/2026-10-29_units-na-ir67-ir82-ir84.md`.
 
 ## Person overlap with another NEMAR dataset
 7 of the 23 participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) are also in the private NEMAR dataset nm000601 (Hoy 2023, same Knight-lab codes, different task). 16 participants are new. Do not pool the subject counts of this dataset and nm000601 as distinct people.
