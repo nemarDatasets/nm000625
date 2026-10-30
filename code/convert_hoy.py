@@ -71,12 +71,12 @@ def main():
         d = f"{OUT}/{sub}/ieeg"; os.makedirs(d, exist_ok=True)
         ent = f"{sub}_task-{TASK}"
         names = [l.strip() or f"ch{c + 1}" for c, l in enumerate(labels)]
-        back = write_brainvision(d, ent + "_ieeg", x, fs, names, nt, 1, unit="uV", comment=f"Khan/Hoy et al. 2025 zenodo {REC}: patient file {i + 1}, continuous", tool="find9-lit")
+        back = write_brainvision(d, ent + "_ieeg", x, fs, names, nt, 1, unit="n/a", comment=f"Khan/Hoy et al. 2025 zenodo {REC}: patient file {i + 1}, continuous", tool="find9-lit")
         rt = float(np.max(np.abs(back.astype(np.float64) - x.astype(np.float32).astype(np.float64))))
         del back
         bip = sum("-" in n for n in names)
         wtsv(f"{d}/{ent}_channels.tsv", ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "status", "description"],
-             [[n, "SEEG", "uV", "n/a", "n/a", fs, "good", "label as released (FieldTrip data.label); units assumed uV"] for n in names])
+             [[n, "SEEG", "n/a", "n/a", "n/a", fs, "good", "label as released (FieldTrip data.label); unit not stated"] for n in names])
         wtsv(f"{d}/{sub}_electrodes.tsv", ["name", "x", "y", "z", "size"], [[n, "n/a", "n/a", "n/a", "n/a"] for n in names])
         wjson(f"{d}/{sub}_coordsystem.json", {"iEEGCoordinateSystem": "Other", "iEEGCoordinateUnits": "n/a",
               "iEEGCoordinateSystemDescription": "No contact coordinates are part of the zenodo release."})
@@ -117,7 +117,7 @@ Source: zenodo record 15795023 "PRJ_Stroop Data" (CC-BY-4.0), {len(parts)} files
 from UC Irvine (IR) and CPMC (CP)). Written as one continuous run per patient, channel labels as released.
 
 Preprocessing by the authors (FieldTrip cfg in each file): line-noise band-stop filtering; no other transform. The
-signals are zero-mean voltage traces (not envelopes). Units are not stated; written as uV. Event markers / trial timing
+signals are zero-mean voltage traces (not envelopes). Units are not stated (n/a). Event markers / trial timing
 are not part of the public release, so no events.tsv is provided. No contact coordinates are released.
 Total duration {tot_h:.3f} h.
 """)
