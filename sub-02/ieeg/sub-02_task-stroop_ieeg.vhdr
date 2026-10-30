@@ -1,1 +1,78 @@
-/annex/objects/SHA256E-s1525--06f38570d4784a1cd4f410904807b7e084028c3806144be2bf2293c4aed4ffe7.vhdr
+Brain Vision Data Exchange Header File Version 1.0
+; written by find9-lit
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-02_task-stroop_ieeg.eeg
+MarkerFile=sub-02_task-stroop_ieeg.vmrk
+DataFormat=BINARY
+DataOrientation=MULTIPLEXED
+NumberOfChannels=58
+SamplingInterval=1000
+
+[Binary Infos]
+BinaryFormat=IEEE_FLOAT_32
+
+[Channel Infos]
+; Ch<n>=<Name>,<Reference>,<Resolution>,<Unit>
+Ch1=LAH1-2,,1,n/a
+Ch2=LAH2-3,,1,n/a
+Ch3=LAH3-4,,1,n/a
+Ch4=LAH4-5,,1,n/a
+Ch5=LAH5-6,,1,n/a
+Ch6=LAH6-7,,1,n/a
+Ch7=LAH7-8,,1,n/a
+Ch8=LAH8-9,,1,n/a
+Ch9=LAH9-10,,1,n/a
+Ch10=LAH10-11,,1,n/a
+Ch11=LAH11-12,,1,n/a
+Ch12=LAH12-13,,1,n/a
+Ch13=LAH13-14,,1,n/a
+Ch14=LAH14-15,,1,n/a
+Ch15=LAH15-16,,1,n/a
+Ch16=LIN1-2,,1,n/a
+Ch17=LIN2-3,,1,n/a
+Ch18=LIN3-4,,1,n/a
+Ch19=LIN4-5,,1,n/a
+Ch20=LIN5-6,,1,n/a
+Ch21=LIN6-7,,1,n/a
+Ch22=LIN7-8,,1,n/a
+Ch23=LIN8-9,,1,n/a
+Ch24=LIN9-10,,1,n/a
+Ch25=LIN10-11,,1,n/a
+Ch26=LIN11-12,,1,n/a
+Ch27=LIN12-13,,1,n/a
+Ch28=LIN13-14,,1,n/a
+Ch29=LIN14-15,,1,n/a
+Ch30=RAH13-14,,1,n/a
+Ch31=RAH14-15,,1,n/a
+Ch32=RAH15-16,,1,n/a
+Ch33=RC1-2,,1,n/a
+Ch34=RC2-3,,1,n/a
+Ch35=RC3-4,,1,n/a
+Ch36=RC4-5,,1,n/a
+Ch37=RC5-6,,1,n/a
+Ch38=RC6-7,,1,n/a
+Ch39=RC7-8,,1,n/a
+Ch40=RC8-9,,1,n/a
+Ch41=RC9-10,,1,n/a
+Ch42=RC10-11,,1,n/a
+Ch43=RC11-12,,1,n/a
+Ch44=ROF1-2,,1,n/a
+Ch45=ROF2-3,,1,n/a
+Ch46=ROF3-4,,1,n/a
+Ch47=ROF4-5,,1,n/a
+Ch48=ROF5-6,,1,n/a
+Ch49=ROF6-7,,1,n/a
+Ch50=ROF7-8,,1,n/a
+Ch51=ROF8-9,,1,n/a
+Ch52=ROF9-10,,1,n/a
+Ch53=ROF10-11,,1,n/a
+Ch54=ROF11-12,,1,n/a
+Ch55=ROF12-13,,1,n/a
+Ch56=ROF13-14,,1,n/a
+Ch57=ROF14-15,,1,n/a
+Ch58=ROF15-16,,1,n/a
+
+[Comment]
+Khan/Hoy et al. 2025 zenodo 15795023: patient file 2, continuous

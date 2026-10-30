@@ -1,1 +1,82 @@
-/annex/objects/SHA256E-s1562--dded2e5573a84791a1570ec4e9941686564cbc82665f9e7af666583dacab85f9.vhdr
+Brain Vision Data Exchange Header File Version 1.0
+; written by find9-lit
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-03_task-stroop_ieeg.eeg
+MarkerFile=sub-03_task-stroop_ieeg.vmrk
+DataFormat=BINARY
+DataOrientation=MULTIPLEXED
+NumberOfChannels=62
+SamplingInterval=1000
+
+[Binary Infos]
+BinaryFormat=IEEE_FLOAT_32
+
+[Channel Infos]
+; Ch<n>=<Name>,<Reference>,<Resolution>,<Unit>
+Ch1=RAM3-4,,1,n/a
+Ch2=RAM4-5,,1,n/a
+Ch3=RAM5-6,,1,n/a
+Ch4=RAM6-7,,1,n/a
+Ch5=RAM7-8,,1,n/a
+Ch6=RHH3-4,,1,n/a
+Ch7=RHH4-5,,1,n/a
+Ch8=RHH5-6,,1,n/a
+Ch9=RHH6-7,,1,n/a
+Ch10=RHH7-8,,1,n/a
+Ch11=RTH3-4,,1,n/a
+Ch12=RTH4-5,,1,n/a
+Ch13=RTH5-6,,1,n/a
+Ch14=RTH6-7,,1,n/a
+Ch15=RTH7-8,,1,n/a
+Ch16=ROF1-2,,1,n/a
+Ch17=ROF2-3,,1,n/a
+Ch18=ROF3-4,,1,n/a
+Ch19=ROF4-5,,1,n/a
+Ch20=ROF5-6,,1,n/a
+Ch21=ROF6-7,,1,n/a
+Ch22=ROF7-8,,1,n/a
+Ch23=ROF8-9,,1,n/a
+Ch24=RCI1-2,,1,n/a
+Ch25=RCI2-3,,1,n/a
+Ch26=RCI3-4,,1,n/a
+Ch27=RCI4-5,,1,n/a
+Ch28=RCI5-6,,1,n/a
+Ch29=RCI6-7,,1,n/a
+Ch30=RCI7-8,,1,n/a
+Ch31=RCI8-9,,1,n/a
+Ch32=LAM3-4,,1,n/a
+Ch33=LAM4-5,,1,n/a
+Ch34=LHH3-4,,1,n/a
+Ch35=LHH4-5,,1,n/a
+Ch36=LHH5-6,,1,n/a
+Ch37=LHH6-7,,1,n/a
+Ch38=LHH7-8,,1,n/a
+Ch39=LTH3-4,,1,n/a
+Ch40=LTH4-5,,1,n/a
+Ch41=LTH5-6,,1,n/a
+Ch42=LTH6-7,,1,n/a
+Ch43=LTH7-8,,1,n/a
+Ch44=LTH8-9,,1,n/a
+Ch45=LOF1-2,,1,n/a
+Ch46=LOF2-3,,1,n/a
+Ch47=LOF3-4,,1,n/a
+Ch48=LOF4-5,,1,n/a
+Ch49=LOF5-6,,1,n/a
+Ch50=LOF6-7,,1,n/a
+Ch51=LOF7-8,,1,n/a
+Ch52=LOF8-9,,1,n/a
+Ch53=LOF9-10,,1,n/a
+Ch54=LCI1-2,,1,n/a
+Ch55=LCI2-3,,1,n/a
+Ch56=LCI3-4,,1,n/a
+Ch57=LCI4-5,,1,n/a
+Ch58=LCI5-6,,1,n/a
+Ch59=LCI6-7,,1,n/a
+Ch60=LCI7-8,,1,n/a
+Ch61=LCI8-9,,1,n/a
+Ch62=LCI9-10,,1,n/a
+
+[Comment]
+Khan/Hoy et al. 2025 zenodo 15795023: patient file 3, continuous

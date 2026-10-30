@@ -31,3 +31,9 @@ Dates in `code/` and `sourcedata/` text (archive/converter stamps, not recording
 ## Who may use the data
 Access is limited to the depositor and this dataset's NEMAR collaborators. Everyone else should obtain the data from the source
 (https://doi.org/10.5281/zenodo.15795023).
+
+## Review notes (Oct 2026, fix-all follow-up)
+
+- BrainVision headers (Oct 2026): the 23 `.vhdr` headers still gave the converter's default unit (V / uV) after channels.tsv
+  `units` was set to n/a; their unit fields now repeat channels.tsv (1768 channel lines set to n/a; data unchanged). The headers
+  are plain git text files (the deposited header, verified against its annex key, with only the unit fields changed).

@@ -1,1 +1,56 @@
-/annex/objects/SHA256E-s1094--4f799dc8e13d6f96f4ebdcaf758ec2f75e48d3deb4b25192ac880f4ba783cce6.vhdr
+Brain Vision Data Exchange Header File Version 1.0
+; written by find9-lit
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-21_task-stroop_ieeg.eeg
+MarkerFile=sub-21_task-stroop_ieeg.vmrk
+DataFormat=BINARY
+DataOrientation=MULTIPLEXED
+NumberOfChannels=36
+SamplingInterval=1000
+
+[Binary Infos]
+BinaryFormat=IEEE_FLOAT_32
+
+[Channel Infos]
+; Ch<n>=<Name>,<Reference>,<Resolution>,<Unit>
+Ch1=LHH4-5,,1,n/a
+Ch2=LHH5-6,,1,n/a
+Ch3=LHH6-7,,1,n/a
+Ch4=LHH7-8,,1,n/a
+Ch5=LHH8-9,,1,n/a
+Ch6=LHH9-10,,1,n/a
+Ch7=RAC1-2,,1,n/a
+Ch8=RAC2-3,,1,n/a
+Ch9=RAC3-4,,1,n/a
+Ch10=RAC4-5,,1,n/a
+Ch11=RAC5-6,,1,n/a
+Ch12=RAC6-7,,1,n/a
+Ch13=RAC7-8,,1,n/a
+Ch14=RAM2-3,,1,n/a
+Ch15=RAM3-4,,1,n/a
+Ch16=RAM4-5,,1,n/a
+Ch17=RAM5-6,,1,n/a
+Ch18=RAM6-7,,1,n/a
+Ch19=RAM7-8,,1,n/a
+Ch20=RHH4-5,,1,n/a
+Ch21=RHH5-6,,1,n/a
+Ch22=RHH6-7,,1,n/a
+Ch23=RHH7-8,,1,n/a
+Ch24=ROF1-2,,1,n/a
+Ch25=ROF2-3,,1,n/a
+Ch26=ROF3-4,,1,n/a
+Ch27=ROF4-5,,1,n/a
+Ch28=ROF5-6,,1,n/a
+Ch29=ROF6-7,,1,n/a
+Ch30=ROF7-8,,1,n/a
+Ch31=RTH2-3,,1,n/a
+Ch32=RTH3-4,,1,n/a
+Ch33=RTH4-5,,1,n/a
+Ch34=RTH5-6,,1,n/a
+Ch35=RTH6-7,,1,n/a
+Ch36=RTH7-8,,1,n/a
+
+[Comment]
+Khan/Hoy et al. 2025 zenodo 15795023: patient file 21, continuous
