@@ -1,3 +1,8 @@
+1.0.1 2026-11-05
+  - channels.tsv type SEEG -> ECOG for the 331 channels on probes with probe_type 'ecog' in the authors' pipeline
+    (bentleylab/PRJ_Stroop SBJ_vars at 6314e21): sub-01 (59), sub-05 (110), sub-07 (83 of 91), sub-10 (79).
+    SEEGChannelCount/ECOGChannelCount updated in their 4 _ieeg.json; code/convert_hoy.py types channels by probe; README
+    'Channel types'. Receipt code/receipts/2026-11-05_ecog-probe-types.md.
 1.0.0 2026-10-29
   - .vhdr unit fields set to the channels.tsv units (n/a) in 23 headers (1768 channel lines; plain git files, data unchanged).
   - channels.tsv units uV -> n/a in all 23 files (1768 rows): no release file states a unit, and IR67, IR82 and IR84 (sub-16, sub-21, sub-22) store numbers about 1e6 smaller than the other 20. README Units section; code/convert_hoy.py writes n/a in channels.tsv and the .vhdr headers (the annexed headers keep uV until regenerated).

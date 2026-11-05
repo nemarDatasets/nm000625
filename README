@@ -20,6 +20,15 @@ the smaller scale there and on the larger one here, and IR82 is not in that rele
 declare uV, so MNE scales them by 1e-6, until they are regenerated with `code/convert_hoy.py`, which writes n/a.
 Receipt: `code/receipts/2026-10-29_units-na-all-files.md`.
 
+## Channel types
+The release files state no channel types; the authors' preprocessing code does. Source: bentleylab/PRJ_Stroop at commit
+6314e21c60ae1f8ccefce6ebaf70ddd29156a4a5 (https://github.com/bentleylab/PRJ_Stroop), whose `SBJ04_preproc.m` with
+pipeline `main_ft` writes `<SBJ>_preproc_main_ft.mat`, the name of the 23 released files. Its
+`SBJ_vars/<source_code>_vars.m` give each probe a `probe_type` (`ecog` or `seeg`) and a `ref_type`. The 331 channels on
+`ecog` probes are typed ECOG: all channels of sub-01 (59), sub-05 (110) and sub-10 (79), and 83 of the 91 of sub-07. The
+other 1437 channels, on `seeg` probes, stay SEEG; their labels are bipolar pairs (`ref_type` BP). Receipt:
+`code/receipts/2026-11-05_ecog-probe-types.md`.
+
 ## Person overlap with another NEMAR dataset
 7 of the 23 participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) are also in the private NEMAR dataset nm000601 (Hoy 2023, same Knight-lab codes, different task). 16 participants are new. Do not pool the subject counts of this dataset and nm000601 as distinct people.
 
