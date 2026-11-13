@@ -4,7 +4,7 @@ cognitive control in medial and lateral prefrontal cortex" - zenodo 15795023 "PR
 <patient>_preproc_main_ft.mat (FieldTrip raw struct, v7.3): one continuous trial (samples x channels), fsample, label.
 -> private BIDS-iEEG draft, one continuous run per patient. Run INSIDE a Voyager Job (downloads first). NO upload.
 No event markers are part of the release (continuous task-session data only)."""
-import glob, json, os, shutil, sys, time, urllib.request
+import glob, json, os, re, shutil, sys, time, urllib.request
 import numpy as np, h5py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bv import wtsv, wjson, write_brainvision, signal_test
@@ -12,6 +12,9 @@ from bv import wtsv, wjson, write_brainvision, signal_test
 R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261001"
 D = f"{R}/work/find9/lit/hoy-stroop"; F = f"{D}/files"; OUT = f"{D}/bids_draft"; TASK = "stroop"
 REC = "15795023"
+# probes with probe_type 'ecog' in bentleylab/PRJ_Stroop SBJ_vars/<code>_vars.m at 6314e21; all other probes 'seeg'
+ECOG_PROBES = {"CP24": {"RMT", "RTO", "RIHA", "RIHP", "ROF", "RLF", "LMT", "LTO", "LIHA", "LIHP", "LOF"},
+               "IR32": {"FPG", "IHL", "IHR", "AG"}, "IR37": {"FG", "OF", "PT", "AT"}, "IR48": {"FG", "AF", "MF"}}
 
 
 def fetch_all():
@@ -75,8 +78,9 @@ def main():
         rt = float(np.max(np.abs(back.astype(np.float64) - x.astype(np.float32).astype(np.float64))))
         del back
         bip = sum("-" in n for n in names)
+        types = ["ECOG" if re.sub(r"\d+$", "", n.split("-")[0]) in ECOG_PROBES.get(code, ()) else "SEEG" for n in names]
         wtsv(f"{d}/{ent}_channels.tsv", ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "status", "description"],
-             [[n, "SEEG", "n/a", "n/a", "n/a", fs, "good", "label as released (FieldTrip data.label); unit not stated"] for n in names])
+             [[n, t, "n/a", "n/a", "n/a", fs, "good", "label as released (FieldTrip data.label); unit not stated"] for n, t in zip(names, types)])
         wtsv(f"{d}/{sub}_electrodes.tsv", ["name", "x", "y", "z", "size"], [[n, "n/a", "n/a", "n/a", "n/a"] for n in names])
         wjson(f"{d}/{sub}_coordsystem.json", {"iEEGCoordinateSystem": "Other", "iEEGCoordinateUnits": "n/a",
               "iEEGCoordinateSystemDescription": "No contact coordinates are part of the zenodo release."})
@@ -89,7 +93,7 @@ def main():
             "TaskName": TASK, "TaskDescription": "Stroop-type cognitive control task (proactive/reactive control; Khan, Hoy et al. 2025). Event markers are not part of the public release.",
             "Instructions": "n/a", "SamplingFrequency": fs, "PowerLineFrequency": 60,
             "SoftwareFilters": sf or "n/a", "RecordingType": "continuous", "RecordingDuration": nt / fs,
-            "SEEGChannelCount": nch, "ECOGChannelCount": 0, "EEGChannelCount": 0, "EOGChannelCount": 0, "ECGChannelCount": 0, "EMGChannelCount": 0,
+            "SEEGChannelCount": types.count("SEEG"), "ECOGChannelCount": types.count("ECOG"), "EEGChannelCount": 0, "EOGChannelCount": 0, "ECGChannelCount": 0, "EMGChannelCount": 0,
             "MiscChannelCount": 0, "TriggerChannelCount": 0,
             "iEEGReference": f"as released ({bip} of {nch} labels contain '-', i.e. bipolar pairs)" if bip else "as released (see paper)",
             "iEEGGround": "n/a", "ElectricalStimulation": False})
