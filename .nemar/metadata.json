@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Stroop task intracranial recordings, medial and lateral prefrontal cortex (Khan, Hoy et al. 2025, zenodo 15795023)",
-  "description": "Intracranial EEG recordings from 23 neurosurgical patients performing a Stroop task, with electrodes covering medial and lateral prefrontal cortex. The data support analysis of neural dynamics underlying proactive and reactive cognitive control. Recordings are provided as one continuous segment per patient, with line-noise filtering as the only preprocessing step. Event markers and contact coordinates are not part of the public release.",
-  "methods_description": "Patients were recorded at UC Irvine and CPMC (Knight lab). Data were converted from FieldTrip raw structures to continuous BrainVision files, one run per patient. The authors applied line-noise band-stop filtering. Total duration is about 7.1 hours.",
+  "description": "Intracranial EEG (ECoG and sEEG) recordings from 23 neurosurgical patients performing a Stroop task, with coverage of medial and lateral prefrontal cortex. The data support investigation of proactive and reactive cognitive control dynamics. Recordings are released as one continuous segment per patient after line-noise filtering, converted from FieldTrip structures to BrainVision format in BIDS.",
+  "methods_description": "Patients from UC Irvine and CPMC were recorded with ECoG and sEEG electrodes (Knight lab). Authors applied line-noise band-stop filtering in FieldTrip; sEEG channels are bipolar pairs. Event markers and contact coordinates are not included in the public release.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -17,6 +17,12 @@
       "term": "intracranial EEG"
     },
     {
+      "term": "electrocorticography"
+    },
+    {
+      "term": "stereo-EEG"
+    },
+    {
       "term": "Stroop task"
     },
     {
@@ -26,11 +32,6 @@
       "term": "Prefrontal Cortex",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
-    },
-    {
-      "term": "Electrocorticography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D000069280"
     }
   ],
   "related_identifiers": [
@@ -72,5 +73,5 @@
     ".vhdr",
     ".vmrk"
   ],
-  "source_hash": "98913a763e9637b3f8f9c06db60338188b6f7ec13ef5505530b133581597a5a1"
+  "source_hash": "0a492e9057e4f92585e06e3e73b2cf9e92c32a073d10a4d6dbd5dd932f47738f"
 }
