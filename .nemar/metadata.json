@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Stroop task intracranial recordings, medial and lateral prefrontal cortex",
-  "description": "Intracranial EEG (ECoG and sEEG) recordings from 23 neurosurgical patients performing a Stroop task, with coverage of medial and lateral prefrontal cortex. The data support investigation of proactive and reactive cognitive control dynamics. Recordings are released as one continuous segment per patient after line-noise filtering, converted from FieldTrip structures to BrainVision format in BIDS.",
-  "methods_description": "Patients from UC Irvine and CPMC were recorded with ECoG and sEEG electrodes (Knight lab). Authors applied line-noise band-stop filtering in FieldTrip; sEEG channels are bipolar pairs. Event markers and contact coordinates are not included in the public release.",
+  "description": "Intracranial EEG recordings (ECoG and sEEG) from 23 epilepsy patients performing a color-word Stroop task during breaks in clinical monitoring. Electrodes sampled medial and lateral prefrontal cortex, supporting study of proactive and reactive cognitive control. Data are provided as one continuous BrainVision-format run per patient, converted from FieldTrip structures, with line-noise filtering applied by the original authors. Signal units are not stated in the source release, so channel units are recorded as n/a. The stored scaling differs by about 10^6 for sub-16, sub-21 and sub-22, which are about 10^6 smaller than the other 20 participants. Seven participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) also appear in NEMAR dataset nm000601 (Hoy 2023, a different task), so subject counts should not be pooled as distinct people.",
+  "methods_description": "Patients at UC Irvine and California Pacific Medical Center performed a color-word Stroop task during breaks in clinical treatment after informed consent. Recordings were preprocessed by the authors with FieldTrip (line-noise band-stop filtering only). Probes were typed as ECoG or sEEG, with sEEG channels bipolar-referenced. Event markers and contact coordinates are not released. Signal units are unknown (n/a); scaling of sub-16, sub-21 and sub-22 differs by about 10^6 from the other participants.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,9 +29,11 @@
       "term": "cognitive control"
     },
     {
+      "term": "epilepsy"
+    },
+    {
       "term": "Prefrontal Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
+      "subject_scheme": "MeSH"
     }
   ],
   "related_identifiers": [
@@ -71,7 +73,14 @@
     ".py",
     ".tsv",
     ".vhdr",
-    ".vmrk"
+    ".vmrk",
+    ".yml"
   ],
-  "source_hash": "0a492e9057e4f92585e06e3e73b2cf9e92c32a073d10a4d6dbd5dd932f47738f"
+  "funding_references": [
+    {
+      "funder_name": "NINDS",
+      "award_number": "R01NS021135"
+    }
+  ],
+  "source_hash": "17bd4226a1d26fec400f669cee36a636c3c8a10feed327229a2101609bfcc9d5"
 }
