@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Stroop task intracranial recordings, medial and lateral prefrontal cortex (Khan, Hoy et al. 2025, zenodo 15795023)",
+  "title": "Stroop task intracranial recordings, medial and lateral prefrontal cortex",
   "description": "Intracranial EEG (ECoG and sEEG) recordings from 23 neurosurgical patients performing a Stroop task, with coverage of medial and lateral prefrontal cortex. The data support investigation of proactive and reactive cognitive control dynamics. Recordings are released as one continuous segment per patient after line-noise filtering, converted from FieldTrip structures to BrainVision format in BIDS.",
   "methods_description": "Patients from UC Irvine and CPMC were recorded with ECoG and sEEG electrodes (Knight lab). Authors applied line-noise band-stop filtering in FieldTrip; sEEG channels are bipolar pairs. Event markers and contact coordinates are not included in the public release.",
   "license": "CC-BY-4.0",

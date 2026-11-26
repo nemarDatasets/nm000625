@@ -32,9 +32,7 @@ other 1437 channels, on `seeg` probes, stay SEEG; their labels are bipolar pairs
 ## Person overlap with another NEMAR dataset
 7 of the 23 participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) are also in the private NEMAR dataset nm000601 (Hoy 2023, same Knight-lab codes, different task). 16 participants are new. Do not pool the subject counts of this dataset and nm000601 as distinct people.
 
-## Private NEMAR copy
-Private NEMAR copy of zenodo record 15795023 (doi:10.5281/zenodo.15795023) 'PRJ_Stroop Data', data of Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375: https://doi.org/10.5281/zenodo.15795023. Do not publish.
-Licence / terms: CC-BY-4.0 (zenodo record licence).
+## Licence / terms: CC-BY-4.0 (zenodo record licence).
 Dates in `code/` and `sourcedata/` text (archive/converter stamps, not recording dates) have the day set to 01.
 
 ## Who may use the data

@@ -1,8 +1,8 @@
 {
-  "Name": "Stroop task intracranial recordings, medial and lateral prefrontal cortex (Khan, Hoy et al. 2025, zenodo 15795023)",
+  "Name": "Stroop task intracranial recordings, medial and lateral prefrontal cortex",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",
@@ -11,7 +11,8 @@
   "HowToAcknowledge": "Cite the paper doi:10.1016/j.isci.2025.113375 (Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex) and the dataset doi:10.5281/zenodo.15795023.",
   "ReferencesAndLinks": [
     "https://doi.org/10.5281/zenodo.15795023",
-    "https://doi.org/10.1016/j.isci.2025.113375"
+    "https://doi.org/10.1016/j.isci.2025.113375",
+    "https://escholarship.org/uc/item/9132c4dr"
   ],
   "SourceDatasets": [
     {
@@ -25,8 +26,11 @@
     },
     {
       "Name": "dep1027lit_stage.py",
-      "Description": "Packaging of the find9 literature-lane BIDS conversion as a private NEMAR copy (README/licence text only; data files unchanged)."
+      "Description": "Packaging of the find9 literature-lane BIDS conversion as a NEMAR BIDS conversion (README/licence text only; data files unchanged)."
     }
   ],
-  "Acknowledgements": "Private NEMAR copy of zenodo record 15795023 (doi:10.5281/zenodo.15795023) 'PRJ_Stroop Data', data of Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375. Not to be published."
+  "Acknowledgements": "Private NEMAR copy of zenodo record 15795023 (doi:10.5281/zenodo.15795023) 'PRJ_Stroop Data', data of Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375. Not to be published.",
+  "EthicsApprovals": [
+    "Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research. (Verbatim from Colin W. Hoy, 2021 UC Berkeley PhD dissertation, escholarship.org/uc/item/9132c4dr p. 69, matching PMC10739882 / NINDS R01NS021135 and Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375)"
+  ]
 }

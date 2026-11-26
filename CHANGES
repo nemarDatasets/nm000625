@@ -1,3 +1,7 @@
+1.0.2 2026-11-26
+  - Added verified verbatim UC Berkeley / UC Irvine / CPMC CHR EthicsApprovals from Colin W. Hoy's 2021 UC Berkeley PhD dissertation (escholarship.org/uc/item/9132c4dr, p. 69) covering the bentleylab/PRJ_Stroop iEEG cohort (Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375).
+  - Removed private-copy wording from Name, README, and GeneratedBy; added NEMAR BIDS Validation CI workflows.
+
 1.0.1 2026-11-05
   - channels.tsv type SEEG -> ECOG for the 331 channels on probes with probe_type 'ecog' in the authors' pipeline
     (bentleylab/PRJ_Stroop SBJ_vars at 6314e21): sub-01 (59), sub-05 (110), sub-07 (83 of 91), sub-10 (79).
