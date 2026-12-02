@@ -44,3 +44,16 @@ Access is limited to the depositor and this dataset's NEMAR collaborators. Every
 - BrainVision headers (Oct 2026): the 23 `.vhdr` headers still gave the converter's default unit (V / uV) after channels.tsv
   `units` was set to n/a; their unit fields now repeat channels.tsv (1768 channel lines set to n/a; data unchanged). The headers
   are plain git text files (the deposited header, verified against its annex key, with only the unit fields changed).
+
+## Citation and contact
+
+Colin W. Hoy, Anas Khan. "Stroop task iEEG, prefrontal cortex (Khan, Hoy et al. 2025, iScience; zenodo 15795023)". https://doi.org/10.5281/zenodo.15795023. This deposit is a signal-identical BIDS conversion of that release.
+
+## Licence and ethics status (2026-12-02)
+
+- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Ethics approvals recorded in dataset_description.json: Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research. (Verbatim from Colin W. Hoy, 2021 UC Berkeley PhD dissertation, escholarship.org/uc/item/9132c4dr p. 69, matching PMC10739882 / NINDS R01NS021135 and Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375).
+
+## At a glance
+
+- 23 participant(s); task(s): stroop (conversion is signal-identical; details in Conversion below).

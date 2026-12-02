@@ -1,8 +1,8 @@
 {
-  "Name": "Stroop task intracranial recordings, medial and lateral prefrontal cortex",
+  "Name": "Stroop task iEEG, prefrontal cortex (Khan, Hoy et al. 2025, iScience; zenodo 15795023)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.2",
+  "Version": "1.0.3",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",
