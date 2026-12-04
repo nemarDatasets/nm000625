@@ -1,3 +1,7 @@
+1.0.5 2026-12-04
+  - generated factual overview section from dataset metadata.
+  - Version in dataset_description.json set to 1.0.5 (was 1.0.4).
+
 1.0.4 2026-12-04
   - Set dataset_description.json Name, README H1/Citation, and .nemar/metadata.json title to exact Zenodo 15795023 title 'PRJ_Stroop Data'.
   - Removed author surnames from BrainVision [Comment] lines across all 23 .vhdr files and clarified prefrontal subset scope, excluded timing/coordinate fields, and public CC-BY-4.0 access in README.

@@ -2,7 +2,7 @@
   "Name": "PRJ_Stroop Data",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.4",
+  "Version": "1.0.5",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",

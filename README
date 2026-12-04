@@ -1,5 +1,8 @@
 # PRJ_Stroop Data
 
+## What this dataset is
+
+BIDS (raw) iEEG dataset: PRJ_Stroop Data. This deposit contains 23 participant(s); 23 iEEG recording(s); task(s): stroop. Source record: https://doi.org/10.5281/zenodo.15795023.
 Public NEMAR BIDS conversion of Zenodo record 15795023 ("PRJ_Stroop Data", `doi:10.5281/zenodo.15795023`, CC-BY-4.0), packaging the 23-participant medial and lateral prefrontal cortex iEEG cohort (UC Irvine and CPMC; 1,768 channels across 331 ECoG and 1,437 bipolar SEEG contacts, 7.097 h total) accompanying Khan, Hoy et al. (2025, *iScience*, `doi:10.1016/j.isci.2025.113375`). Exclusions from upstream/BIDS packaging: event markers/trial timing and contact coordinates were not released in Zenodo 15795023 (`events.tsv` omitted; coordinates `n/a`), and raw source MAT archives (`sourcedata/`) are omitted from this repository.
 
 Preprocessing by the authors (FieldTrip cfg in each file): line-noise band-stop filtering; no other transform. The
