@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "Stroop task intracranial recordings, medial and lateral prefrontal cortex",
+  "title": "PRJ_Stroop Data",
   "description": "Intracranial EEG recordings (ECoG and sEEG) from 23 epilepsy patients performing a color-word Stroop task during breaks in clinical monitoring. Electrodes sampled medial and lateral prefrontal cortex, supporting study of proactive and reactive cognitive control. Data are provided as one continuous BrainVision-format run per patient, converted from FieldTrip structures, with line-noise filtering applied by the original authors. Signal units are not stated in the source release, so channel units are recorded as n/a. The stored scaling differs by about 10^6 for sub-16, sub-21 and sub-22, which are about 10^6 smaller than the other 20 participants. Seven participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) also appear in NEMAR dataset nm000601 (Hoy 2023, a different task), so subject counts should not be pooled as distinct people.",
   "methods_description": "Patients at UC Irvine and California Pacific Medical Center performed a color-word Stroop task during breaks in clinical treatment after informed consent. Recordings were preprocessed by the authors with FieldTrip (line-noise band-stop filtering only). Probes were typed as ECoG or sEEG, with sEEG channels bipolar-referenced. Event markers and contact coordinates are not released. Signal units are unknown (n/a); scaling of sub-16, sub-21 and sub-22 differs by about 10^6 from the other participants.",
   "license": "CC-BY-4.0",

@@ -1,8 +1,8 @@
 {
-  "Name": "Stroop task iEEG, prefrontal cortex (Khan, Hoy et al. 2025, iScience; zenodo 15795023)",
+  "Name": "PRJ_Stroop Data",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.3",
+  "Version": "1.0.4",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",
@@ -29,7 +29,7 @@
       "Description": "Packaging of the find9 literature-lane BIDS conversion as a NEMAR BIDS conversion (README/licence text only; data files unchanged)."
     }
   ],
-  "Acknowledgements": "Private NEMAR copy of zenodo record 15795023 (doi:10.5281/zenodo.15795023) 'PRJ_Stroop Data', data of Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375. Not to be published.",
+  "Acknowledgements": "Public NEMAR BIDS conversion of Zenodo record 15795023 (doi:10.5281/zenodo.15795023, 'PRJ_Stroop Data'), accompanying Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375.",
   "EthicsApprovals": [
     "Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research. (Verbatim from Colin W. Hoy, 2021 UC Berkeley PhD dissertation, escholarship.org/uc/item/9132c4dr p. 69, matching PMC10739882 / NINDS R01NS021135 and Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375)"
   ]

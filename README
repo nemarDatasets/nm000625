@@ -1,8 +1,6 @@
-# Stroop task iEEG, prefrontal cortex (Khan, Hoy et al. 2025, iScience; zenodo 15795023)
+# PRJ_Stroop Data
 
-Source: zenodo record 15795023 "PRJ_Stroop Data" (CC-BY-4.0), 23 files <patient>_preproc_main_ft.mat
-(FieldTrip raw structures, one continuous segment each), paper doi:10.1016/j.isci.2025.113375 (Knight lab; patients
-from UC Irvine (IR) and CPMC (CP)). Written as one continuous run per patient, channel labels as released.
+Public NEMAR BIDS conversion of Zenodo record 15795023 ("PRJ_Stroop Data", `doi:10.5281/zenodo.15795023`, CC-BY-4.0), packaging the 23-participant medial and lateral prefrontal cortex iEEG cohort (UC Irvine and CPMC; 1,768 channels across 331 ECoG and 1,437 bipolar SEEG contacts, 7.097 h total) accompanying Khan, Hoy et al. (2025, *iScience*, `doi:10.1016/j.isci.2025.113375`). Exclusions from upstream/BIDS packaging: event markers/trial timing and contact coordinates were not released in Zenodo 15795023 (`events.tsv` omitted; coordinates `n/a`), and raw source MAT archives (`sourcedata/`) are omitted from this repository.
 
 Preprocessing by the authors (FieldTrip cfg in each file): line-noise band-stop filtering; no other transform. The
 signals are zero-mean voltage traces (not envelopes). Units are not stated (n/a; see Units). Event markers / trial timing
@@ -36,8 +34,7 @@ other 1437 channels, on `seeg` probes, stay SEEG; their labels are bipolar pairs
 Dates in `code/` and `sourcedata/` text (archive/converter stamps, not recording dates) have the day set to 01.
 
 ## Who may use the data
-Access is limited to the depositor and this dataset's NEMAR collaborators. Everyone else should obtain the data from the source
-(https://doi.org/10.5281/zenodo.15795023).
+Publicly reusable under CC-BY-4.0 (`https://doi.org/10.5281/zenodo.15795023`). BrainVision `.vhdr` `[Comment]` headers retain only non-identifying Zenodo source tags (`zenodo 15795023: patient file <N>, continuous`) with author-surname prefixes removed.
 
 ## Review notes (Oct 2026, fix-all follow-up)
 
@@ -47,13 +44,17 @@ Access is limited to the depositor and this dataset's NEMAR collaborators. Every
 
 ## Citation and contact
 
-Colin W. Hoy, Anas Khan. "Stroop task iEEG, prefrontal cortex (Khan, Hoy et al. 2025, iScience; zenodo 15795023)". https://doi.org/10.5281/zenodo.15795023. This deposit is a signal-identical BIDS conversion of that release.
+Colin W. Hoy, Anas Khan. "PRJ_Stroop Data". https://doi.org/10.5281/zenodo.15795023 (associated article: https://doi.org/10.1016/j.isci.2025.113375). This deposit is a signal-identical BIDS conversion of that prefrontal cortex Stroop iEEG release.
 
-## Licence and ethics status (2026-12-02)
+## Licence and ethics status (2026-12-04)
 
-- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Licence recorded for this deposit: CC-BY-4.0 (matching the CC-BY-4.0 licence stated by Zenodo 15795023).
 - Ethics approvals recorded in dataset_description.json: Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research. (Verbatim from Colin W. Hoy, 2021 UC Berkeley PhD dissertation, escholarship.org/uc/item/9132c4dr p. 69, matching PMC10739882 / NINDS R01NS021135 and Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375).
 
 ## At a glance
 
 - 23 participant(s); task(s): stroop (conversion is signal-identical; details in Conversion below).
+
+## Conversion
+
+Converted to BIDS iEEG (`DatasetType`: `raw`) via `convert_hoy.py` from the 23 `<patient>_preproc_main_ft.mat` FieldTrip raw structures into continuous BrainVision recordings (331 `ECOG` + 1,437 `SEEG` channels, units `n/a`, author surname prefixes removed from `.vhdr` `[Comment]` lines).
