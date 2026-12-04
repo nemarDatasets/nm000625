@@ -3,7 +3,7 @@
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data",
   "description": "Intracranial EEG recordings (ECoG and sEEG) from 23 epilepsy patients performing a color-word Stroop task during breaks in clinical monitoring. Electrodes sampled medial and lateral prefrontal cortex, supporting study of proactive and reactive cognitive control. Data are provided as one continuous BrainVision-format run per patient, converted from FieldTrip structures, with line-noise filtering applied by the original authors. Signal units are not stated in the source release, so channel units are recorded as n/a. The stored scaling differs by about 10^6 for sub-16, sub-21 and sub-22, which are about 10^6 smaller than the other 20 participants. Seven participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) also appear in NEMAR dataset nm000601 (Hoy 2023, a different task), so subject counts should not be pooled as distinct people.",
-  "methods_description": "Patients at UC Irvine and California Pacific Medical Center performed a color-word Stroop task during breaks in clinical treatment after informed consent. Recordings were preprocessed by the authors with FieldTrip (line-noise band-stop filtering only). Probes were typed as ECoG or sEEG, with sEEG channels bipolar-referenced. Event markers and contact coordinates are not released. Signal units are unknown (n/a); scaling of sub-16, sub-21 and sub-22 differs by about 10^6 from the other participants.",
+  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment, after giving informed consent. Recordings were stored as FieldTrip raw structures with line-noise band-stop filtering and converted to continuous BrainVision files. Channels on ECoG probes are typed ECOG and channels on depth probes are typed SEEG, with bipolar-pair labels.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -58,6 +58,12 @@
       "relation_type": "IsDescribedBy"
     }
   ],
+  "funding_references": [
+    {
+      "funder_name": "NINDS",
+      "award_number": "R01NS021135"
+    }
+  ],
   "resource_type_general": "Dataset",
   "resource_type_specific": "iEEG Dataset",
   "modalities": [
@@ -76,11 +82,5 @@
     ".vmrk",
     ".yml"
   ],
-  "funding_references": [
-    {
-      "funder_name": "NINDS",
-      "award_number": "R01NS021135"
-    }
-  ],
-  "source_hash": "17bd4226a1d26fec400f669cee36a636c3c8a10feed327229a2101609bfcc9d5"
+  "source_hash": "e242e7d20891068f6577f3a33bc2efc52eb39e1fb073119b72d13e00754c4e82"
 }
