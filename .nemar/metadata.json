@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data",
-  "description": "Intracranial EEG recordings (ECoG and sEEG) from 23 epilepsy patients performing a color-word Stroop task during breaks in clinical monitoring. Electrodes sampled medial and lateral prefrontal cortex, supporting study of proactive and reactive cognitive control. Data are provided as one continuous BrainVision-format run per patient, converted from FieldTrip structures, with line-noise filtering applied by the original authors. Signal units are not stated in the source release, so channel units are recorded as n/a. The stored scaling differs by about 10^6 for sub-16, sub-21 and sub-22, which are about 10^6 smaller than the other 20 participants. Seven participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) also appear in NEMAR dataset nm000601 (Hoy 2023, a different task), so subject counts should not be pooled as distinct people.",
-  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment, after giving informed consent. Recordings were stored as FieldTrip raw structures with line-noise band-stop filtering and converted to continuous BrainVision files. Channels on ECoG probes are typed ECOG and channels on depth probes are typed SEEG, with bipolar-pair labels.",
+  "description": "Intracranial EEG (ECoG and stereo-EEG) recordings from 23 neurosurgical patients performing a color-word Stroop task, targeting medial and lateral prefrontal cortex. The dataset contains 1,768 channels (331 ECoG and 1,437 bipolar SEEG) totaling about 7.1 hours of continuous data, converted to BIDS from a Zenodo deposit. It accompanies a study of proactive and reactive cognitive control dynamics in prefrontal cortex.",
+  "methods_description": "Patients undergoing clinical monitoring performed a color-word Stroop task during breaks in treatment after informed consent. iEEG was recorded with ECoG and SEEG contacts at UC Irvine and CPMC. The authors applied line-noise band-stop filtering (FieldTrip), and the data were converted to continuous BrainVision files in BIDS. Event markers and contact coordinates were not released.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,11 +29,9 @@
       "term": "cognitive control"
     },
     {
-      "term": "epilepsy"
-    },
-    {
       "term": "Prefrontal Cortex",
-      "subject_scheme": "MeSH"
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
     }
   ],
   "related_identifiers": [
@@ -70,7 +68,7 @@
     "ieeg"
   ],
   "sizes": [
-    "6.74 GB (47 files)"
+    "6.74 GB (70 files)"
   ],
   "formats": [
     ".eeg",
@@ -82,5 +80,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e242e7d20891068f6577f3a33bc2efc52eb39e1fb073119b72d13e00754c4e82"
+  "source_hash": "31a4735e45ceb13e83aa83c560434aef376582309104c41093f137e796c36c5c"
 }
