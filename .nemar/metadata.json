@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data",
-  "description": "Intracranial EEG (ECoG and stereo-EEG) recordings from 23 neurosurgical patients performing a color-word Stroop task, targeting medial and lateral prefrontal cortex. The dataset contains 1,768 channels (331 ECoG and 1,437 bipolar SEEG) totaling about 7.1 hours of continuous data, converted to BIDS from a Zenodo deposit. It accompanies a study of proactive and reactive cognitive control dynamics in prefrontal cortex.",
-  "methods_description": "Patients undergoing clinical monitoring performed a color-word Stroop task during breaks in treatment after informed consent. iEEG was recorded with ECoG and SEEG contacts at UC Irvine and CPMC. The authors applied line-noise band-stop filtering (FieldTrip), and the data were converted to continuous BrainVision files in BIDS. Event markers and contact coordinates were not released.",
+  "description": "Intracranial EEG (ECoG and stereo-EEG) recordings from 23 patients undergoing clinical monitoring, who performed a color-word Stroop task. Recordings cover medial and lateral prefrontal cortex (1,768 channels; 7.1 hours in total), collected at UC Irvine and California Pacific Medical Center. The data accompany a study of proactive and reactive cognitive control, and are provided as a BIDS conversion of a Zenodo release. Event markers and electrode coordinates were not released.",
+  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment, after giving informed consent. Recordings include 331 ECoG and 1,437 bipolar SEEG channels. The authors applied line-noise band-stop filtering with FieldTrip. The data were converted from FieldTrip MAT structures to continuous BrainVision files.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
