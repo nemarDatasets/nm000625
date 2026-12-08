@@ -6,6 +6,25 @@
   "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment, after giving informed consent. Recordings include 331 ECoG and 1,437 bipolar SEEG channels. The authors applied line-noise band-stop filtering with FieldTrip. The data were converted from FieldTrip MAT structures to continuous BrainVision files.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "sizes": [
+    "6.7 GB (70 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".json",
+    ".md",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk",
+    ".yml"
+  ],
+  "source_hash": "31a4735e45ceb13e83aa83c560434aef376582309104c41093f137e796c36c5c",
   "authors": {
     "Colin W. Hoy": {},
     "Anas Khan": {
@@ -61,24 +80,5 @@
       "funder_name": "NINDS",
       "award_number": "R01NS021135"
     }
-  ],
-  "resource_type_general": "Dataset",
-  "resource_type_specific": "iEEG Dataset",
-  "modalities": [
-    "ieeg"
-  ],
-  "sizes": [
-    "6.74 GB (70 files)"
-  ],
-  "formats": [
-    ".eeg",
-    ".json",
-    ".md",
-    ".py",
-    ".tsv",
-    ".vhdr",
-    ".vmrk",
-    ".yml"
-  ],
-  "source_hash": "31a4735e45ceb13e83aa83c560434aef376582309104c41093f137e796c36c5c"
+  ]
 }
