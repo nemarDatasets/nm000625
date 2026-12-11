@@ -2,29 +2,10 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data",
-  "description": "Intracranial EEG (ECoG and stereo-EEG) recordings from 23 patients undergoing clinical monitoring, who performed a color-word Stroop task. Recordings cover medial and lateral prefrontal cortex (1,768 channels; 7.1 hours in total), collected at UC Irvine and California Pacific Medical Center. The data accompany a study of proactive and reactive cognitive control, and are provided as a BIDS conversion of a Zenodo release. Event markers and electrode coordinates were not released.",
-  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment, after giving informed consent. Recordings include 331 ECoG and 1,437 bipolar SEEG channels. The authors applied line-noise band-stop filtering with FieldTrip. The data were converted from FieldTrip MAT structures to continuous BrainVision files.",
+  "description": "Intracranial EEG (ECoG and bipolar SEEG) recordings from 23 neurosurgical patients performing a color-word Stroop task, targeting medial and lateral prefrontal cortex. The dataset comprises 1,768 channels (331 ECoG and 1,437 SEEG) and about 7.1 hours of continuous data, recorded at UC Irvine and California Pacific Medical Center. It supports investigation of proactive and reactive cognitive control dynamics, and is a BIDS conversion of a Zenodo release accompanying Khan, Hoy et al. (2025).",
+  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment after giving informed consent. Signals were recorded with ECoG and SEEG contacts, with SEEG channels bipolar-referenced. The authors applied line-noise band-stop filtering using FieldTrip, and the data were converted to continuous BrainVision files in BIDS. Event markers and contact coordinates were not released.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
-  "resource_type_general": "Dataset",
-  "resource_type_specific": "iEEG Dataset",
-  "modalities": [
-    "ieeg"
-  ],
-  "sizes": [
-    "6.7 GB (70 files)"
-  ],
-  "formats": [
-    ".eeg",
-    ".json",
-    ".md",
-    ".py",
-    ".tsv",
-    ".vhdr",
-    ".vmrk",
-    ".yml"
-  ],
-  "source_hash": "31a4735e45ceb13e83aa83c560434aef376582309104c41093f137e796c36c5c",
   "authors": {
     "Colin W. Hoy": {},
     "Anas Khan": {
@@ -33,13 +14,13 @@
   },
   "keywords": [
     {
-      "term": "intracranial EEG"
+      "term": "iEEG"
     },
     {
       "term": "electrocorticography"
     },
     {
-      "term": "stereo-EEG"
+      "term": "stereoelectroencephalography"
     },
     {
       "term": "Stroop task"
@@ -80,5 +61,25 @@
       "funder_name": "NINDS",
       "award_number": "R01NS021135"
     }
-  ]
+  ],
+  "resource_type_general": "Dataset",
+  "resource_type_specific": "iEEG Dataset",
+  "modalities": [
+    "ieeg"
+  ],
+  "sizes": [
+    "6.74 GB (70 files)"
+  ],
+  "formats": [
+    ".eeg",
+    ".html",
+    ".json",
+    ".md",
+    ".py",
+    ".tsv",
+    ".vhdr",
+    ".vmrk",
+    ".yml"
+  ],
+  "source_hash": "001bfd2d18f1c01e0d22faa92ef2c867b81394b809df35feb0df88e4f15ddc9d"
 }
