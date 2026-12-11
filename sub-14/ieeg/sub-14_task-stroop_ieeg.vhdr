@@ -1,1 +1,51 @@
-/annex/objects/SHA256E-s987--64d4345e8d0929c281f9bcfc9d206382d76b4e6b90472b9e1755c792a58c2718.vhdr
+Brain Vision Data Exchange Header File Version 1.0
+; written by find9-lit
+
+[Common Infos]
+Codepage=UTF-8
+DataFile=sub-14_task-stroop_ieeg.eeg
+MarkerFile=sub-14_task-stroop_ieeg.vmrk
+DataFormat=BINARY
+DataOrientation=MULTIPLEXED
+NumberOfChannels=32
+SamplingInterval=1000
+
+[Binary Infos]
+BinaryFormat=IEEE_FLOAT_32
+
+[Channel Infos]
+; Ch<n>=<Name>,<Reference>,<Resolution>,<Unit>
+Ch1=LAC1-2,,1,n/a
+Ch2=LAC2-3,,1,n/a
+Ch3=LAC3-4,,1,n/a
+Ch4=LAC4-5,,1,n/a
+Ch5=LAC5-6,,1,n/a
+Ch6=LAC6-7,,1,n/a
+Ch7=LAC7-8,,1,n/a
+Ch8=LAC8-9,,1,n/a
+Ch9=LOF2-3,,1,n/a
+Ch10=LOF3-4,,1,n/a
+Ch11=LOF4-5,,1,n/a
+Ch12=LOF5-6,,1,n/a
+Ch13=LOF6-7,,1,n/a
+Ch14=LOF7-8,,1,n/a
+Ch15=LOF8-9,,1,n/a
+Ch16=RAC1-2,,1,n/a
+Ch17=RAC2-3,,1,n/a
+Ch18=RAC3-4,,1,n/a
+Ch19=RAC4-5,,1,n/a
+Ch20=RAC5-6,,1,n/a
+Ch21=RAC6-7,,1,n/a
+Ch22=RAC7-8,,1,n/a
+Ch23=RAC8-9,,1,n/a
+Ch24=RAM6-7,,1,n/a
+Ch25=ROF1-2,,1,n/a
+Ch26=ROF2-3,,1,n/a
+Ch27=ROF3-4,,1,n/a
+Ch28=ROF4-5,,1,n/a
+Ch29=ROF5-6,,1,n/a
+Ch30=ROF6-7,,1,n/a
+Ch31=ROF7-8,,1,n/a
+Ch32=ROF8-9,,1,n/a
+
+[Comment]
