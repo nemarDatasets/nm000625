@@ -9,8 +9,8 @@ import numpy as np, h5py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bv import wtsv, wjson, write_brainvision, signal_test
 
-R = "/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261001"
-D = f"{R}/work/find9/lit/hoy-stroop"; F = f"{D}/files"; OUT = f"{D}/bids_draft"; TASK = "stroop"
+R = "<PATH_TO_DATA>"
+D = f"{R}<PATH_TO_DATA>"; F = f"{D}/files"; OUT = f"{D}/bids_draft"; TASK = "stroop"
 REC = "15795023"
 # probes with probe_type 'ecog' in bentleylab/PRJ_Stroop SBJ_vars/<code>_vars.m at 6314e21; all other probes 'seeg'
 ECOG_PROBES = {"CP24": {"RMT", "RTO", "RIHA", "RIHP", "ROF", "RLF", "LMT", "LTO", "LIHA", "LIHP", "LOF"},
@@ -107,7 +107,7 @@ def main():
     wjson(f"{OUT}/participants.json", {"species": {"Description": "species"}, "source_code": {"Description": "site/patient code from the release file name (IR = UC Irvine, CP = CPMC); not an identifier of the person"},
           "n_channels": {"Description": "channels"}, "duration_s": {"Description": "recording length", "Units": "s"}})
     wjson(f"{OUT}/dataset_description.json", {
-        "Name": "Stroop task intracranial recordings, medial and lateral prefrontal cortex (Khan, Hoy et al. 2025, zenodo 15795023)",
+        "Name": "PRJ_Stroop Data (zenodo:15795023)",
         "BIDSVersion": "1.10.0", "DatasetType": "raw", "License": "CC-BY-4.0", "Authors": ["Colin W. Hoy", "Anas Khan"],
         "HowToAcknowledge": "Cite the paper doi:10.1016/j.isci.2025.113375 (Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex) and the dataset doi:10.5281/zenodo.15795023.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.15795023", "https://doi.org/10.1016/j.isci.2025.113375"],

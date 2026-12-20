@@ -4,5 +4,5 @@ The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and kee
 
 | file | line | path as written | what it is / what to use |
 |---|---|---|---|
-| `code/convert_hoy.py` | 12 | `/voyager/ceph/groups/sdp190/bpinto/ieeg-nemar-20261001` | earlier campaign root on Voyager (no longer exists); read it as your working directory |
-| `code/convert_hoy.py` | 13 | `/work/find9/lit/hoy-stroop` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |
+| `code/convert_hoy.py` | 12 | `<PATH_TO_DATA>` | earlier campaign root on Voyager (no longer exists); read it as your working directory |
+| `code/convert_hoy.py` | 13 | `<PATH_TO_DATA>` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |

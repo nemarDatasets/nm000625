@@ -1,8 +1,8 @@
 {
-  "Name": "PRJ_Stroop Data",
+  "Name": "PRJ_Stroop Data (zenodo:15795023)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
-  "Version": "1.0.5",
+  "Version": "1.0.6",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",
@@ -17,17 +17,14 @@
   "SourceDatasets": [
     {
       "DOI": "10.5281/zenodo.15795023",
-      "Version": "1"
+      "Version": "1",
+      "URL": "https://zenodo.org/records/15795023"
     }
   ],
   "GeneratedBy": [
     {
       "Name": "convert_hoy.py",
-      "Description": "find9 literature lane: FieldTrip raw struct -> continuous BrainVision"
-    },
-    {
-      "Name": "dep1027lit_stage.py",
-      "Description": "Packaging of the find9 literature-lane BIDS conversion as a NEMAR BIDS conversion (README/licence text only; data files unchanged)."
+      "Description": "FieldTrip raw structure to continuous BrainVision float32 conversion (`code/convert_hoy.py`)."
     }
   ],
   "Acknowledgements": "Public NEMAR BIDS conversion of Zenodo record 15795023 (doi:10.5281/zenodo.15795023, 'PRJ_Stroop Data'), accompanying Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375.",

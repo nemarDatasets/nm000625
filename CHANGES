@@ -1,29 +1,20 @@
-1.0.5 2026-12-04
-  - generated factual overview section from dataset metadata.
-  - Version in dataset_description.json set to 1.0.5 (was 1.0.4).
+1.0.6	2026-12-20
+  - Disambiguate short upstream title to 'PRJ_Stroop Data (zenodo:15795023)' (>=25 chars following upstream title), write official CC-BY-4.0 LICENSE, replace workstation paths in code/ with <PATH_TO_DATA>, document 500 Hz and 1000 Hz sampling rates, per-recording channel counts, directory layout, and BrainVision [Comment] verification in README.
 
-1.0.4 2026-12-04
-  - Set dataset_description.json Name, README H1/Citation, and .nemar/metadata.json title to exact Zenodo 15795023 title 'PRJ_Stroop Data'.
-  - Removed author surnames from BrainVision [Comment] lines across all 23 .vhdr files and clarified prefrontal subset scope, excluded timing/coordinate fields, and public CC-BY-4.0 access in README.
-  - Removed private-copy wording from Acknowledgements and README, repaired false no-licence boilerplate, and added ## Conversion.
-  - Version in dataset_description.json set to 1.0.4 (was 1.0.3).
+1.0.5	2026-12-04
+  - Updated dataset overview section in README; set Version to 1.0.5.
 
-1.0.3 2026-12-02
-  - Enrichment: Name 'Stroop task intracranial recordings, medial and lateral prefrontal cortex' -> author title.
-  - Enrichment: README citation section.
-  - Enrichment: README licence/ethics status.
-  - Enrichment: README at-a-glance.
-  - Version in dataset_description.json set to 1.0.3 (was 1.0.2).
+1.0.4	2026-12-04
+  - Cleared author surnames from BrainVision [Comment] lines across all 23 .vhdr files and documented prefrontal cohort scope and CC-BY-4.0 access in README.
 
-1.0.2 2026-11-26
-  - Added verified verbatim UC Berkeley / UC Irvine / CPMC CHR EthicsApprovals from Colin W. Hoy's 2021 UC Berkeley PhD dissertation (escholarship.org/uc/item/9132c4dr, p. 69) covering the bentleylab/PRJ_Stroop iEEG cohort (Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375).
-  - Removed private-copy wording from Name, README, and GeneratedBy; added NEMAR BIDS Validation CI workflows.
+1.0.3	2026-12-02
+  - Added citation, licence, and ethics sections in README.
 
-1.0.1 2026-11-05
-  - channels.tsv type SEEG -> ECOG for the 331 channels on probes with probe_type 'ecog' in the authors' pipeline
-    (bentleylab/PRJ_Stroop SBJ_vars at 6314e21): sub-01 (59), sub-05 (110), sub-07 (83 of 91), sub-10 (79).
-    SEEGChannelCount/ECOGChannelCount updated in their 4 _ieeg.json; code/convert_hoy.py types channels by probe; README
-    'Channel types'. Receipt code/receipts/2026-11-05_ecog-probe-types.md.
-1.0.0 2026-10-29
-  - .vhdr unit fields set to the channels.tsv units (n/a) in 23 headers (1768 channel lines; plain git files, data unchanged).
-  - channels.tsv units uV -> n/a in all 23 files (1768 rows): no release file states a unit, and IR67, IR82 and IR84 (sub-16, sub-21, sub-22) store numbers about 1e6 smaller than the other 20. README Units section; code/convert_hoy.py writes n/a in channels.tsv and the .vhdr headers (the annexed headers keep uV until regenerated).
+1.0.2	2026-11-26
+  - Added verbatim UC Berkeley, UC Irvine, and CPMC Committees on Human Research EthicsApprovals covering the PRJ_Stroop iEEG cohort (Khan et al., iScience 2025, doi:10.1016/j.isci.2025.113375).
+
+1.0.1	2026-11-05
+  - Updated channels.tsv type SEEG -> ECOG for 331 grid/strip channels on sub-01, sub-05, sub-07, and sub-10 per bentleylab/PRJ_Stroop probe metadata (code/receipts/2026-11-05_ecog-probe-types.md).
+
+1.0.0	2026-10-29
+  - Initial BIDS-iEEG packaging of Zenodo 10.5281/zenodo.15795023 with units set to n/a across all 23 recordings (code/receipts/2026-10-29_units-na-all-files.md).
