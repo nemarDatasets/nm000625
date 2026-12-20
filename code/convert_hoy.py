@@ -2,7 +2,7 @@
 """find9 lit lane: Khan, Hoy et al. 2025 iScience (doi:10.1016/j.isci.2025.113375) "Neural dynamics of proactive and reactive
 cognitive control in medial and lateral prefrontal cortex" - zenodo 15795023 "PRJ_Stroop Data" (CC-BY-4.0), 23 files
 <patient>_preproc_main_ft.mat (FieldTrip raw struct, v7.3): one continuous trial (samples x channels), fsample, label.
--> private BIDS-iEEG draft, one continuous run per patient. Run INSIDE a Voyager Job (downloads first). NO upload.
+-> BIDS-iEEG dataset, one continuous run per patient. Run INSIDE a batch conversion environment (downloads first). NO upload.
 No event markers are part of the release (continuous task-session data only)."""
 import glob, json, os, re, shutil, sys, time, urllib.request
 import numpy as np, h5py
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bv import wtsv, wjson, write_brainvision, signal_test
 
 R = "<PATH_TO_DATA>"
-D = f"{R}<PATH_TO_DATA>"; F = f"{D}/files"; OUT = f"{D}/bids_draft"; TASK = "stroop"
+D = f"{R}/workdir"; F = f"{D}/files"; OUT = f"{D}/bids_draft"; TASK = "stroop"
 REC = "15795023"
 # probes with probe_type 'ecog' in bentleylab/PRJ_Stroop SBJ_vars/<code>_vars.m at 6314e21; all other probes 'seeg'
 ECOG_PROBES = {"CP24": {"RMT", "RTO", "RIHA", "RIHP", "ROF", "RLF", "LMT", "LTO", "LIHA", "LIHP", "LOF"},
