@@ -31,7 +31,6 @@ other 1437 channels, on `seeg` probes, stay SEEG; their labels are bipolar pairs
 `code/receipts/2026-11-05_ecog-probe-types.md`.
 
 ## Person overlap with another NEMAR dataset
-7 of the 23 participants (CP24, IR57, IR67, IR68, IR74, IR84, IR85) are also in the private NEMAR dataset nm000601 (Hoy 2023, same Knight-lab codes, different task). 16 participants are new. Do not pool the subject counts of this dataset and nm000601 as distinct people.
 
 ## Licence / terms: CC-BY-4.0 (zenodo record licence).
 Dates in `code/` and `sourcedata/` text (archive/converter stamps, not recording dates) have the day set to 01.

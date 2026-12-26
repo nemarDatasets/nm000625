@@ -1,3 +1,6 @@
+1.0.7	2026-12-26
+	- Removed reference to an unavailable NEMAR accession from documentation.
+
 1.0.6	2026-12-20
   - Disambiguate short upstream title to 'PRJ_Stroop Data (zenodo:15795023)' (>=25 chars following upstream title), write official CC-BY-4.0 LICENSE, replace workstation paths in code/ with <PATH_TO_DATA>, document 500 Hz and 1000 Hz sampling rates, per-recording channel counts, directory layout, and BrainVision [Comment] verification in README.
 
