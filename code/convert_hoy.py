@@ -106,7 +106,7 @@ def main():
     wjson(f"{OUT}/participants.json", {"species": {"Description": "species"}, 
           "n_channels": {"Description": "channels"}, "duration_s": {"Description": "recording length", "Units": "s"}})
     wjson(f"{OUT}/dataset_description.json", {
-        "Name": "PRJ_Stroop Data",
+        "Name": "PRJ_Stroop Data (zenodo:15795023)",
         "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0", "Authors": ["Colin W. Hoy", "Anas Khan"],
         "HowToAcknowledge": "Cite the paper doi:10.1016/j.isci.2025.113375 (Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex) and the dataset doi:10.5281/zenodo.15795023.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.15795023", "https://doi.org/10.1016/j.isci.2025.113375"],
