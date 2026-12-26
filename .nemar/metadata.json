@@ -1,11 +1,11 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "PRJ_Stroop Data (zenodo:15795023)",
-  "description": "Intracranial EEG recordings from 23 neurosurgical patients performing a color-word Stroop task, with electrodes sampling medial and lateral prefrontal cortex. The dataset comprises 1,768 channels (331 ECoG contacts and 1,437 bipolar SEEG contacts), about 7.1 hours in total, recorded at UC Irvine and California Pacific Medical Center. It supports investigation of proactive and reactive cognitive control dynamics. This is a signal-identical BIDS conversion of Zenodo record 15795023.",
-  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment after informed consent. Recordings used ECoG and SEEG electrodes at 500 or 1000 Hz. Authors' preprocessing consisted of line-noise band-stop filtering. Data were converted from FieldTrip structures to continuous BrainVision files.",
+  "title": "PRJ_Stroop Data",
+  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (ECoG and SEEG) from 23 patients with epilepsy performing a color-word Stroop task. It comprises 23 continuous recordings with 1,768 channels and about 7.1 hours of signal. The data support investigation of proactive and reactive cognitive control in medial and lateral prefrontal cortex.",
+  "methods_description": "Patients with epilepsy undergoing clinical monitoring named the ink color of the words BLUE, RED, GREEN or XXXX in congruent, neutral and incongruent trials, with the proportion of congruent trials varying between blocks. Recordings were acquired with a 256-channel Nihon Kohden Neurofax EEG-1200 system. The authors preprocessed them with FieldTrip (high-pass filtering, bipolar re-referencing for SEEG, common average for ECoG, 60 Hz band-stop filtering, resampling) and they were converted to BrainVision float32 files.",
   "license": "CC-BY-4.0",
-  "dataset_type": "raw",
+  "dataset_type": "derivative",
   "authors": {
     "Colin W. Hoy": {},
     "Anas Khan": {
@@ -17,10 +17,10 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "electrocorticography"
+      "term": "stereo-EEG"
     },
     {
-      "term": "stereo-EEG"
+      "term": "electrocorticography"
     },
     {
       "term": "Stroop task"
@@ -32,6 +32,11 @@
       "term": "Prefrontal Cortex",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
+    },
+    {
+      "term": "Epilepsy",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004827"
     }
   ],
   "related_identifiers": [
@@ -81,5 +86,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "fe3c21a6603fedfb95145b44d9e3e060ac2cdfedb977f116052e79a7a39617ef"
+  "source_hash": "f092d8f8ff4fa6f0e3962419275119a359cf708e7b7f2bb78bd951b027aef05d"
 }
