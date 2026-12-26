@@ -6,6 +6,7 @@ Usage: python 2026-10-29_units-na-all-files.py <nm000625 root> <nm000625 git clo
 PR branch checked out, <Zenodo 15795023 dir> holds the 23 <code>_preproc_main_ft.mat files, <Hoy 2023 dir> is the
 extracted asymmetric_RPE_paper_data/ folder of Zenodo 10023443 (<code>/02_preproc, <code>/05_recon).
 """
+# Archived check: it reads the release-file column that participants.tsv had at the commit named in the receipt.
 
 import csv
 import hashlib

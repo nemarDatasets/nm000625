@@ -3,6 +3,7 @@
 Usage: python 2026-11-05_ecog-probe-types.py <nm000625 root at origin/main> <checkout of this branch>
 Fetches the PRJ_Stroop files from raw.githubusercontent.com at SHA. Prints BIDS labels, counts and hashes only.
 """
+# Archived check: it reads the release-file column that participants.tsv had at the commit named in the receipt.
 
 import ast
 import collections

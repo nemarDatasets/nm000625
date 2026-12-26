@@ -12,9 +12,9 @@ from bv import wtsv, wjson, write_brainvision, signal_test
 R = "<PATH_TO_DATA>"
 D = f"{R}/workdir"; F = f"{D}/files"; OUT = f"{D}/bids_draft"; TASK = "stroop"
 REC = "15795023"
-# probes with probe_type 'ecog' in bentleylab/PRJ_Stroop SBJ_vars/<code>_vars.m at 6314e21; all other probes 'seeg'
-ECOG_PROBES = {"CP24": {"RMT", "RTO", "RIHA", "RIHP", "ROF", "RLF", "LMT", "LTO", "LIHA", "LIHP", "LOF"},
-               "IR32": {"FPG", "IHL", "IHR", "AG"}, "IR37": {"FG", "OF", "PT", "AT"}, "IR48": {"FG", "AF", "MF"}}
+# probes with probe_type 'ecog' in bentleylab/PRJ_Stroop SBJ_vars at 6314e21; all other probes 'seeg'
+ECOG_PROBES = {"sub-01": {"RMT", "RTO", "RIHA", "RIHP", "ROF", "RLF", "LMT", "LTO", "LIHA", "LIHP", "LOF"},
+               "sub-05": {"FPG", "IHL", "IHR", "AG"}, "sub-07": {"FG", "OF", "PT", "AT"}, "sub-10": {"FG", "AF", "MF"}}
 
 
 def fetch_all():
@@ -60,7 +60,6 @@ def main():
     os.makedirs(OUT, mode=0o700)
     rep = {"runs": []}; parts = []
     for i, p in enumerate(sorted(glob.glob(f"{F}/*_preproc_main_ft.mat"))):
-        code = os.path.basename(p).split("_")[0]
         sub = f"sub-{i + 1:02d}"
         with h5py.File(p, "r") as f:
             fs = float(f["data/fsample"][()].ravel()[0])
@@ -74,11 +73,11 @@ def main():
         d = f"{OUT}/{sub}/ieeg"; os.makedirs(d, exist_ok=True)
         ent = f"{sub}_task-{TASK}"
         names = [l.strip() or f"ch{c + 1}" for c, l in enumerate(labels)]
-        back = write_brainvision(d, ent + "_ieeg", x, fs, names, nt, 1, unit="n/a", comment=f"Khan/Hoy et al. 2025 zenodo {REC}: patient file {i + 1}, continuous", tool="find9-lit")
+        back = write_brainvision(d, ent + "_ieeg", x, fs, names, nt, 1, unit="n/a", comment="", tool="find9-lit")
         rt = float(np.max(np.abs(back.astype(np.float64) - x.astype(np.float32).astype(np.float64))))
         del back
         bip = sum("-" in n for n in names)
-        types = ["ECOG" if re.sub(r"\d+$", "", n.split("-")[0]) in ECOG_PROBES.get(code, ()) else "SEEG" for n in names]
+        types = ["ECOG" if re.sub(r"\d+$", "", n.split("-")[0]) in ECOG_PROBES.get(sub, ()) else "SEEG" for n in names]
         wtsv(f"{d}/{ent}_channels.tsv", ["name", "type", "units", "low_cutoff", "high_cutoff", "sampling_frequency", "status", "description"],
              [[n, t, "n/a", "n/a", "n/a", fs, "good", "label as released (FieldTrip data.label); unit not stated"] for n, t in zip(names, types)])
         wtsv(f"{d}/{sub}_electrodes.tsv", ["name", "x", "y", "z", "size"], [[n, "n/a", "n/a", "n/a", "n/a"] for n in names])
@@ -98,17 +97,17 @@ def main():
             "iEEGReference": f"as released ({bip} of {nch} labels contain '-', i.e. bipolar pairs)" if bip else "as released (see paper)",
             "iEEGGround": "n/a", "ElectricalStimulation": False})
         st = signal_test(x[:, :300000], fs)
-        parts.append([sub, "homo sapiens", code if code.startswith(("IR", "CP")) else "n/a", nch, round(nt / fs, 1)])
+        parts.append([sub, "homo sapiens", nch, round(nt / fs, 1)])
         r = dict(sub=sub, n_channels=nch, fs=fs, file_s=nt / fs, n_bipolar_labels=bip, filters=filt, roundtrip_max_abs_err_vs_float32=rt, stats=st,
                  spot=[{"ch": names[c], "sample": int(k), "value": float(x[c, k])} for c, k in ((0, 0), (nch // 2, nt // 2), (nch - 1, nt - 1))])
         rep["runs"].append(r); print("RUN", json.dumps(r, default=str), flush=True)
         del x
-    wtsv(f"{OUT}/participants.tsv", ["participant_id", "species", "source_code", "n_channels", "duration_s"], parts)
-    wjson(f"{OUT}/participants.json", {"species": {"Description": "species"}, "source_code": {"Description": "site/patient code from the release file name (IR = UC Irvine, CP = CPMC); not an identifier of the person"},
+    wtsv(f"{OUT}/participants.tsv", ["participant_id", "species", "n_channels", "duration_s"], parts)
+    wjson(f"{OUT}/participants.json", {"species": {"Description": "species"}, 
           "n_channels": {"Description": "channels"}, "duration_s": {"Description": "recording length", "Units": "s"}})
     wjson(f"{OUT}/dataset_description.json", {
-        "Name": "PRJ_Stroop Data (zenodo:15795023)",
-        "BIDSVersion": "1.10.0", "DatasetType": "raw", "License": "CC-BY-4.0", "Authors": ["Colin W. Hoy", "Anas Khan"],
+        "Name": "PRJ_Stroop Data",
+        "BIDSVersion": "1.10.0", "DatasetType": "derivative", "License": "CC-BY-4.0", "Authors": ["Colin W. Hoy", "Anas Khan"],
         "HowToAcknowledge": "Cite the paper doi:10.1016/j.isci.2025.113375 (Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex) and the dataset doi:10.5281/zenodo.15795023.",
         "ReferencesAndLinks": ["https://doi.org/10.5281/zenodo.15795023", "https://doi.org/10.1016/j.isci.2025.113375"],
         "SourceDatasets": [{"DOI": "10.5281/zenodo.15795023"}],
@@ -118,9 +117,9 @@ def main():
 
 Source: zenodo record 15795023 "PRJ_Stroop Data" (CC-BY-4.0), {len(parts)} files <patient>_preproc_main_ft.mat
 (FieldTrip raw structures, one continuous segment each), paper doi:10.1016/j.isci.2025.113375 (Knight lab; patients
-from UC Irvine (IR) and CPMC (CP)). Written as one continuous run per patient, channel labels as released.
+from UC Irvine and CPMC). Written as one continuous run per patient, channel labels as released.
 
-Preprocessing by the authors (FieldTrip cfg in each file): line-noise band-stop filtering; no other transform. The
+Preprocessing by the authors (FieldTrip cfg in each file): filtering, re-referencing, line-noise band-stop filtering and resampling. The
 signals are zero-mean voltage traces (not envelopes). Units are not stated (n/a). Event markers / trial timing
 are not part of the public release, so no events.tsv is provided. No contact coordinates are released.
 Total duration {tot_h:.3f} h.

@@ -1,8 +1,7 @@
-# Absolute paths in `code/` (close-out, 3 Nov 2026)
+# Path placeholders in `code/` (close-out, 3 Nov 2026)
 
-The conversion scripts were run on Voyager (SDSC) inside Kubernetes Jobs and keep the paths of that environment. They are listed here instead of being edited, so the scripts stay exactly as run. To re-run a script, replace each path with the location named in the last column.
+The absolute paths of the conversion environment were replaced by `<PATH_TO_DATA>`. To re-run a script, replace each placeholder with the location named in the last column.
 
-| file | line | path as written | what it is / what to use |
+| file | line | placeholder | what it is / what to use |
 |---|---|---|---|
 | `code/convert_hoy.py` | 12 | `<PATH_TO_DATA>` | earlier campaign root on Voyager (no longer exists); read it as your working directory |
-| `code/convert_hoy.py` | 13 | `<PATH_TO_DATA>` | scratch directory inside the Kubernetes Job (emptyDir); any temporary directory works |

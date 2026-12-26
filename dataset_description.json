@@ -1,8 +1,8 @@
 {
-  "Name": "PRJ_Stroop Data (zenodo:15795023)",
+  "Name": "PRJ_Stroop Data",
   "BIDSVersion": "1.10.0",
-  "DatasetType": "raw",
-  "Version": "1.0.7",
+  "DatasetType": "derivative",
+  "Version": "1.0.8",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",
@@ -23,12 +23,17 @@
   ],
   "GeneratedBy": [
     {
+      "Name": "PRJ_Stroop main_ft pipeline",
+      "Description": "Preprocessing by the data authors before release (FieldTrip): filtering, re-referencing, line-noise band-stop filtering and resampling.",
+      "CodeURL": "https://github.com/bentleylab/PRJ_Stroop"
+    },
+    {
       "Name": "convert_hoy.py",
-      "Description": "FieldTrip raw structure to continuous BrainVision float32 conversion (`code/convert_hoy.py`)."
+      "Description": "Conversion of the released FieldTrip structures to continuous BrainVision float32 files (code/convert_hoy.py)."
     }
   ],
-  "Acknowledgements": "Public NEMAR BIDS conversion of Zenodo record 15795023 (doi:10.5281/zenodo.15795023, 'PRJ_Stroop Data'), accompanying Khan, Hoy et al. (2025) 'Neural dynamics of proactive and reactive cognitive control in medial and lateral prefrontal cortex', iScience, doi:10.1016/j.isci.2025.113375.",
+  "Acknowledgements": "BIDS conversion of Zenodo record 15795023 (doi:10.5281/zenodo.15795023, 'PRJ_Stroop Data'), which accompanies Khan, Hoy et al. (2025), iScience, doi:10.1016/j.isci.2025.113375.",
   "EthicsApprovals": [
-    "Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research. (Verbatim from Colin W. Hoy, 2021 UC Berkeley PhD dissertation, escholarship.org/uc/item/9132c4dr p. 69, matching PMC10739882 / NINDS R01NS021135 and Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375)"
+    "Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research."
   ]
 }

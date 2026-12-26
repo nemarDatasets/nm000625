@@ -1,24 +1,24 @@
-participant_id	species	source_code	n_channels	duration_s
-sub-01	homo sapiens	CP24	59	2071.0
-sub-02	homo sapiens	IR21	58	1310.0
-sub-03	homo sapiens	IR27	62	951.0
-sub-04	homo sapiens	IR31	50	910.0
-sub-05	homo sapiens	IR32	110	1108.0
-sub-06	homo sapiens	IR35	59	1035.0
-sub-07	homo sapiens	IR37	91	1014.0
-sub-08	homo sapiens	IR39	47	1080.0
-sub-09	homo sapiens	IR41	84	1060.0
-sub-10	homo sapiens	IR48	79	1087.0
-sub-11	homo sapiens	IR52	81	505.0
-sub-12	homo sapiens	IR54	54	1024.0
-sub-13	homo sapiens	IR57	79	970.0
-sub-14	homo sapiens	IR61	32	1224.0
-sub-15	homo sapiens	IR65	59	1025.0
-sub-16	homo sapiens	IR67	105	1142.0
-sub-17	homo sapiens	IR68	62	1089.0
-sub-18	homo sapiens	IR72	133	1040.0
-sub-19	homo sapiens	IR74	94	990.0
-sub-20	homo sapiens	IR79	137	972.0
-sub-21	homo sapiens	IR82	36	1080.0
-sub-22	homo sapiens	IR84	112	1380.0
-sub-23	homo sapiens	IR85	85	1481.0
+participant_id	species	n_channels	duration_s
+sub-01	homo sapiens	59	2071.0
+sub-02	homo sapiens	58	1310.0
+sub-03	homo sapiens	62	951.0
+sub-04	homo sapiens	50	910.0
+sub-05	homo sapiens	110	1108.0
+sub-06	homo sapiens	59	1035.0
+sub-07	homo sapiens	91	1014.0
+sub-08	homo sapiens	47	1080.0
+sub-09	homo sapiens	84	1060.0
+sub-10	homo sapiens	79	1087.0
+sub-11	homo sapiens	81	505.0
+sub-12	homo sapiens	54	1024.0
+sub-13	homo sapiens	79	970.0
+sub-14	homo sapiens	32	1224.0
+sub-15	homo sapiens	59	1025.0
+sub-16	homo sapiens	105	1142.0
+sub-17	homo sapiens	62	1089.0
+sub-18	homo sapiens	133	1040.0
+sub-19	homo sapiens	94	990.0
+sub-20	homo sapiens	137	972.0
+sub-21	homo sapiens	36	1080.0
+sub-22	homo sapiens	112	1380.0
+sub-23	homo sapiens	85	1481.0

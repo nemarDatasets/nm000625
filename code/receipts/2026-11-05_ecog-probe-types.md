@@ -13,7 +13,7 @@
   `code/convert_hoy.py`; all plain git files, read at `origin/main` and at the branch. No annexed file is read or changed.
 - Authors' pipeline: https://github.com/bentleylab/PRJ_Stroop at commit 6314e21c60ae1f8ccefce6ebaf70ddd29156a4a5
   (2025-05-31), fetched from raw.githubusercontent.com at that commit: the 23 `SBJ_vars/<source_code>_vars.m`
-  (sha256 below), `SBJ04_preproc.m` and `proc_vars/main_ft_vars.m`.
+  , `SBJ04_preproc.m` and `proc_vars/main_ft_vars.m`.
 - Link to the release: `SBJ04_preproc.m` writes `<SBJ>_preproc_<proc_id>.mat` (line 198), and `main_ft` is a pipeline of
   the repository (`proc_vars/main_ft_vars.m`), so its output name is `<SBJ>_preproc_main_ft.mat`, the name of the 23
   files of zenodo 15795023 "PRJ_Stroop Data" (README). For `BP` probes it builds bipolar pairs (lines 102-104); `CAR`/`CMR`
@@ -47,31 +47,31 @@ PRJ_Stroop `SBJ04_preproc.m`:
 
 PRJ_Stroop `proc_vars/main_ft_vars.m` line 1: `%% Pipeline Processing Variables: "main_ft"`
 
-| participant | SBJ_vars sha256 | probes ecog/seeg | rows on ecog probes | rows on seeg probes | labels: monopolar on CAR/CARall probes, bipolar on BP probes | rows without a probe | type on main | type on branch | branch type = probe_type | converter ECOG_PROBES = ecog probes | converter rule = branch type | ieeg.json SEEG/ECOG count = branch rows |
-|---|---|---|---:|---:|---|---:|---|---|---|---|---|---|
-| sub-01 | 7f99fa78c5da | 11/0 | 59 | 0 | True | 0 | SEEG 59 | ECOG 59 | True | True | True | True |
-| sub-02 | f24be975beeb | 0/5 | 0 | 58 | True | 0 | SEEG 58 | SEEG 58 | True | True | True | True |
-| sub-03 | a1e32fc0edd3 | 0/10 | 0 | 62 | True | 0 | SEEG 62 | SEEG 62 | True | True | True | True |
-| sub-04 | 89b8a7f113c0 | 0/10 | 0 | 50 | True | 0 | SEEG 50 | SEEG 50 | True | True | True | True |
-| sub-05 | a6a4cf7f74f7 | 4/0 | 110 | 0 | True | 0 | SEEG 110 | ECOG 110 | True | True | True | True |
-| sub-06 | eb094eee1845 | 0/12 | 0 | 59 | True | 0 | SEEG 59 | SEEG 59 | True | True | True | True |
-| sub-07 | 393f2c1517f5 | 4/1 | 83 | 8 | True | 0 | SEEG 91 | ECOG 83, SEEG 8 | True | True | True | True |
-| sub-08 | a40aab3eb9a3 | 0/10 | 0 | 47 | True | 0 | SEEG 47 | SEEG 47 | True | True | True | True |
-| sub-09 | 92a7c1681f59 | 0/13 | 0 | 84 | True | 0 | SEEG 84 | SEEG 84 | True | True | True | True |
-| sub-10 | 01ed1020b2dc | 3/0 | 79 | 0 | True | 0 | SEEG 79 | ECOG 79 | True | True | True | True |
-| sub-11 | 7d8f99af8be6 | 0/14 | 0 | 81 | True | 0 | SEEG 81 | SEEG 81 | True | True | True | True |
-| sub-12 | 2ee4cfd43958 | 0/10 | 0 | 54 | True | 0 | SEEG 54 | SEEG 54 | True | True | True | True |
-| sub-13 | 80e4d2676b1a | 0/12 | 0 | 79 | True | 0 | SEEG 79 | SEEG 79 | True | True | True | True |
-| sub-14 | 100fcdba34e1 | 0/5 | 0 | 32 | True | 0 | SEEG 32 | SEEG 32 | True | True | True | True |
-| sub-15 | 5bae91b0cfa0 | 0/9 | 0 | 59 | True | 0 | SEEG 59 | SEEG 59 | True | True | True | True |
-| sub-16 | 44e534215bbb | 0/15 | 0 | 105 | True | 0 | SEEG 105 | SEEG 105 | True | True | True | True |
-| sub-17 | 61307ae96196 | 0/9 | 0 | 62 | True | 0 | SEEG 62 | SEEG 62 | True | True | True | True |
-| sub-18 | edb2feb66c8c | 0/18 | 0 | 133 | True | 0 | SEEG 133 | SEEG 133 | True | True | True | True |
-| sub-19 | 1ad46086259a | 0/14 | 0 | 94 | True | 0 | SEEG 94 | SEEG 94 | True | True | True | True |
-| sub-20 | 55177f5cb60e | 0/17 | 0 | 137 | True | 0 | SEEG 137 | SEEG 137 | True | True | True | True |
-| sub-21 | d76b4aed6dc0 | 0/6 | 0 | 36 | True | 0 | SEEG 36 | SEEG 36 | True | True | True | True |
-| sub-22 | 4165577e35b1 | 0/15 | 0 | 112 | True | 0 | SEEG 112 | SEEG 112 | True | True | True | True |
-| sub-23 | 364910ed6a74 | 0/12 | 0 | 85 | True | 0 | SEEG 85 | SEEG 85 | True | True | True | True |
+| participant | probes ecog/seeg | rows on ecog probes | rows on seeg probes | labels: monopolar on CAR/CARall probes, bipolar on BP probes | rows without a probe | type on main | type on branch | branch type = probe_type | converter ECOG_PROBES = ecog probes | converter rule = branch type | ieeg.json SEEG/ECOG count = branch rows |
+|---|---|---:|---:|---|---:|---|---|---|---|---|---|
+| sub-01 | 11/0 | 59 | 0 | True | 0 | SEEG 59 | ECOG 59 | True | True | True | True |
+| sub-02 | 0/5 | 0 | 58 | True | 0 | SEEG 58 | SEEG 58 | True | True | True | True |
+| sub-03 | 0/10 | 0 | 62 | True | 0 | SEEG 62 | SEEG 62 | True | True | True | True |
+| sub-04 | 0/10 | 0 | 50 | True | 0 | SEEG 50 | SEEG 50 | True | True | True | True |
+| sub-05 | 4/0 | 110 | 0 | True | 0 | SEEG 110 | ECOG 110 | True | True | True | True |
+| sub-06 | 0/12 | 0 | 59 | True | 0 | SEEG 59 | SEEG 59 | True | True | True | True |
+| sub-07 | 4/1 | 83 | 8 | True | 0 | SEEG 91 | ECOG 83, SEEG 8 | True | True | True | True |
+| sub-08 | 0/10 | 0 | 47 | True | 0 | SEEG 47 | SEEG 47 | True | True | True | True |
+| sub-09 | 0/13 | 0 | 84 | True | 0 | SEEG 84 | SEEG 84 | True | True | True | True |
+| sub-10 | 3/0 | 79 | 0 | True | 0 | SEEG 79 | ECOG 79 | True | True | True | True |
+| sub-11 | 0/14 | 0 | 81 | True | 0 | SEEG 81 | SEEG 81 | True | True | True | True |
+| sub-12 | 0/10 | 0 | 54 | True | 0 | SEEG 54 | SEEG 54 | True | True | True | True |
+| sub-13 | 0/12 | 0 | 79 | True | 0 | SEEG 79 | SEEG 79 | True | True | True | True |
+| sub-14 | 0/5 | 0 | 32 | True | 0 | SEEG 32 | SEEG 32 | True | True | True | True |
+| sub-15 | 0/9 | 0 | 59 | True | 0 | SEEG 59 | SEEG 59 | True | True | True | True |
+| sub-16 | 0/15 | 0 | 105 | True | 0 | SEEG 105 | SEEG 105 | True | True | True | True |
+| sub-17 | 0/9 | 0 | 62 | True | 0 | SEEG 62 | SEEG 62 | True | True | True | True |
+| sub-18 | 0/18 | 0 | 133 | True | 0 | SEEG 133 | SEEG 133 | True | True | True | True |
+| sub-19 | 0/14 | 0 | 94 | True | 0 | SEEG 94 | SEEG 94 | True | True | True | True |
+| sub-20 | 0/17 | 0 | 137 | True | 0 | SEEG 137 | SEEG 137 | True | True | True | True |
+| sub-21 | 0/6 | 0 | 36 | True | 0 | SEEG 36 | SEEG 36 | True | True | True | True |
+| sub-22 | 0/15 | 0 | 112 | True | 0 | SEEG 112 | SEEG 112 | True | True | True | True |
+| sub-23 | 0/12 | 0 | 85 | True | 0 | SEEG 85 | SEEG 85 | True | True | True | True |
 
 Total: 1768 rows, 331 on ecog probes, 1437 on seeg probes; 331 rows changed (type only); converter ECOG_PROBES entries for 4 participants
 

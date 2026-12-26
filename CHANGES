@@ -1,3 +1,9 @@
+1.0.8	2026-12-26
+	- Set Name to the exact Zenodo title and DatasetType to derivative, because the authors released preprocessed signals.
+	- Rewrote README: preprocessing steps, acquisition and released sampling rates, units, header comments and ethics source.
+	- Removed the upstream file-code column from participants.tsv and the same codes from README and code/.
+	- Reduced EthicsApprovals to the exact quoted sentence.
+
 1.0.7	2026-12-26
 	- Removed reference to an unavailable NEMAR accession from documentation.
 

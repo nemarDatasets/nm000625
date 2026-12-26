@@ -4,7 +4,7 @@
 
 Conversion scripts: `code/convert_hoy.py`.
 
-Files added in this commit, copied byte-identically from the campaign harness (no code was edited; origin paths: `W` = `<PATH_TO_DATA>` on Voyager, `P` = `projects/ieeg-nemar-handoff` in the campaign workspace):
+Files added in this commit, copied from the campaign harness (origin paths: `W` = `<PATH_TO_DATA>` on Voyager, `P` = `projects/ieeg-nemar-handoff` in the campaign workspace):
 
 | file | origin | sha256 | why |
 |---|---|---|---|
@@ -14,4 +14,4 @@ The helper copies are the harness versions as of 3 Nov 2026. A helper may have b
 
 Third-party Python packages imported (not shipped): `h5py`, `numpy`. Every other import resolves to the Python standard library or to a file in this `code/` folder.
 
-The scripts contain absolute paths of the conversion environment; `PATHS.md` lists each one and what to use instead. The scripts themselves are unchanged.
+`PATHS.md` lists the path placeholder in `convert_hoy.py` and what to use instead. After the conversion, `convert_hoy.py` was edited to replace those paths, to key the ECoG probe table by `sub-` label, to leave header comments empty and to write the current title and dataset type.

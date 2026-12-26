@@ -1,74 +1,80 @@
-# PRJ_Stroop Data (zenodo:15795023)
+# PRJ_Stroop Data
 
-## What this dataset is
+## Overview
 
-BIDS (raw) iEEG dataset: PRJ_Stroop Data (zenodo:15795023). This deposit contains 23 participant(s); 23 iEEG recording(s); task(s): stroop. Source record: https://doi.org/10.5281/zenodo.15795023.
-Public NEMAR BIDS conversion of Zenodo record 15795023 ("PRJ_Stroop Data", `doi:10.5281/zenodo.15795023`, CC-BY-4.0), packaging the 23-participant medial and lateral prefrontal cortex iEEG cohort (UC Irvine and CPMC; 1,768 channels across 331 ECoG and 1,437 bipolar SEEG contacts, 7.097 h total) accompanying Khan, Hoy et al. (2025, *iScience*, `doi:10.1016/j.isci.2025.113375`). Exclusions from upstream/BIDS packaging: event markers/trial timing and contact coordinates were not released in Zenodo 15795023 (`events.tsv` omitted; coordinates `n/a`), and raw upstream FieldTrip MAT archives are not duplicated in this BIDS repository.
+This is a derivative BIDS dataset of preprocessed human intracranial EEG (iEEG). It holds 23 continuous recordings, one from
+each of 23 patients with epilepsy who performed a color-word Stroop task (`task-stroop`). There are 1,768 channels (331
+ECoG and 1,437 SEEG) and 7.097 hours of signal. The data accompany Khan, Hoy et al. (2025), "Neural dynamics of proactive
+and reactive cognitive control in medial and lateral prefrontal cortex", iScience.
 
-Preprocessing by the authors (FieldTrip cfg in each file): line-noise band-stop filtering; no other transform. The
-signals are zero-mean voltage traces (not envelopes). Units are not stated (n/a; see Units). Event markers / trial timing
-are not part of the public release, so no events.tsv is provided. No contact coordinates are released.
-Total duration 7.097 h.
+## Source
 
-## Units
-No release file states a unit: none of the 23 FieldTrip files has a unit, scale or gain field, except that CP24's file
-keeps the header of its raw recording, which gives `chanunit` `unknown` for all 59 released channels. So all 23 files
-have unit n/a in channels.tsv. The stored numbers are not on one scale: in IR67, IR82 and IR84 (sub-16, sub-21, sub-22)
-they are about 10^6 smaller (median channel standard deviation 1.3e-05 to 1.8e-05, against 13 to 43 in the other 20
-files). The FieldTrip electrode files of the related Hoy et al. (2023) release (Zenodo 10023443) set `chanunit` V for
-all 10 of its participants, whichever scale their signals are on, so that field does not establish a unit; IR85 is on
-the smaller scale there and on the larger one here, and IR82 is not in that release. The annexed `.vhdr` headers still
-declare uV, so MNE scales them by 1e-6, until they are regenerated with `code/convert_hoy.py`, which writes n/a.
-Receipt: `code/receipts/2026-10-29_units-na-all-files.md`.
+- Data: Zenodo record 15795023, "PRJ_Stroop Data", by Colin W. Hoy and Anas Khan.
+  https://zenodo.org/records/15795023 (doi:10.5281/zenodo.15795023), licence CC-BY-4.0.
+- Paper: https://doi.org/10.1016/j.isci.2025.113375
+- Authors' analysis code: https://github.com/bentleylab/PRJ_Stroop
 
-## Channel types
-The release files state no channel types; the authors' preprocessing code does. Source: bentleylab/PRJ_Stroop at commit
-6314e21c60ae1f8ccefce6ebaf70ddd29156a4a5 (https://github.com/bentleylab/PRJ_Stroop), whose `SBJ04_preproc.m` with
-pipeline `main_ft` writes `<SBJ>_preproc_main_ft.mat`, the name of the 23 released files. Its
-`SBJ_vars/<source_code>_vars.m` give each probe a `probe_type` (`ecog` or `seeg`) and a `ref_type`. The 331 channels on
-`ecog` probes are typed ECOG: all channels of sub-01 (59), sub-05 (110) and sub-10 (79), and 83 of the 91 of sub-07. The
-other 1437 channels, on `seeg` probes, stay SEEG; their labels are bipolar pairs (`ref_type` BP). Receipt:
-`code/receipts/2026-11-05_ecog-probe-types.md`.
+All 23 files of the Zenodo record were converted, one per participant. The original MATLAB files are not copied here.
 
-## Person overlap with another NEMAR dataset
+## Participants and task
 
-## Licence / terms: CC-BY-4.0 (zenodo record licence).
-Dates in `code/` and `sourcedata/` text (archive/converter stamps, not recording dates) have the day set to 01.
+The paper reports 31 patients recorded at the University of California Irvine Medical Center and California Pacific Medical
+Center, of whom 23 were available for analysis. Patients named the ink color of the words "BLUE", "RED" and "GREEN" or of
+"XXXX". Trials were congruent, neutral or incongruent, and the proportion of congruent trials varied between blocks.
+Electrode placement was decided on clinical grounds only.
 
-## Who may use the data
-Publicly reusable under CC-BY-4.0 (`https://doi.org/10.5281/zenodo.15795023`). BrainVision `.vhdr` `[Comment]` headers retain only non-identifying Zenodo source tags (`zenodo 15795023: patient file <N>, continuous`) with author-surname prefixes removed.
+Seven of the 23 participants also took part in a different task that the authors released as Zenodo record 10023443 (Hoy et
+al., 2023). Do not count the participants of the two Zenodo records as distinct people.
 
-## Review notes (Oct 2026, fix-all follow-up)
+## Recording and preprocessing
 
-- BrainVision headers (Oct 2026): the 23 `.vhdr` headers still gave the converter's default unit (V / uV) after channels.tsv
-  `units` was set to n/a; their unit fields now repeat channels.tsv (1768 channel lines set to n/a; data unchanged). The headers
-  are plain git text files (the deposited header, verified against its annex key, with only the unit fields changed).
+The paper describes acquisition with a 256-channel Nihon Kohden Neurofax EEG-1200 system, sampled at 500, 1000 or 5000 Hz.
+The released files are sampled at 1000 Hz (21 recordings) or 500 Hz (2 recordings).
 
-## Citation and contact
+The signals were preprocessed by the authors before release; unprocessed recordings are not available. The settings below
+come from the paper and from the authors' `main_ft` pipeline, whose output file name matches the released files:
 
-Colin W. Hoy, Anas Khan. "PRJ_Stroop Data". https://doi.org/10.5281/zenodo.15795023 (associated article: https://doi.org/10.1016/j.isci.2025.113375). This deposit is a signal-identical BIDS conversion of that prefrontal cortex Stroop iEEG release.
+- high-pass filter at 0.5 Hz; the paper gives a 0.5-250 Hz band, and the pipeline sets the low-pass at 300 Hz;
+- re-referencing: neighbouring bipolar pairs for SEEG, common average for ECoG;
+- band-stop filters, 2 Hz wide, at 60 Hz and its harmonics. The exact bands are in `SoftwareFilters` of each `_ieeg.json`,
+  which lists only this step because it is the one stored in the released files;
+- resampling. The paper reports analysis at 500 Hz, but most released files are at 1000 Hz.
 
-## Licence and ethics status (2026-12-04)
+The conversion (`code/convert_hoy.py`) stored the released values as 32-bit floats and applied no further processing.
 
-- Licence recorded for this deposit: CC-BY-4.0 (matching the CC-BY-4.0 licence stated by Zenodo 15795023).
-- Ethics approvals recorded in dataset_description.json: Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research. (Verbatim from Colin W. Hoy, 2021 UC Berkeley PhD dissertation, escholarship.org/uc/item/9132c4dr p. 69, matching PMC10739882 / NINDS R01NS021135 and Khan et al., iScience 2025 doi:10.1016/j.isci.2025.113375).
+## Files
 
-## At a glance
+- `sub-01/ieeg/` to `sub-23/ieeg/`: the BrainVision recording (`.vhdr`, `.eeg`, `.vmrk`), `_ieeg.json`, `_channels.tsv`,
+  `_electrodes.tsv` and `_coordsystem.json`.
+- `derivatives/neuralreport/`: automated signal quality report.
+- `code/`: conversion scripts and check notes.
 
-- 23 participant(s); task(s): stroop (conversion is signal-identical; details in Conversion below).
+Recordings have between 32 and 137 channels; `participants.tsv` gives the channel count and duration of each.
 
-## Conversion
+## Limitations
 
-Converted to BIDS iEEG (`DatasetType`: `raw`) via `convert_hoy.py` from the 23 `<patient>_preproc_main_ft.mat` FieldTrip raw structures into continuous BrainVision recordings (331 `ECOG` + 1,437 `SEEG` channels, units `n/a`, author surname prefixes removed from `.vhdr` `[Comment]` lines).
+- **Events:** the release has no event markers or trial timing, so there are no `events.tsv` files. The `.vmrk` files hold
+  only the start-of-recording marker.
+- **Coordinates:** the release has no contact positions, so the coordinates in `_electrodes.tsv` are `n/a`.
+- **Units:** the release does not state a unit, so `_channels.tsv` and the `.vhdr` headers both give `n/a`. The values are
+  not on one scale: in sub-16, sub-21 and sub-22 they are about a million times smaller than in the other 20 recordings.
+  Normalise each recording before comparing amplitudes.
+- **Channel types:** the release does not state them. They come from the probe types in the authors' code. All channels of
+  sub-01, sub-05 and sub-10 and 83 of the 91 channels of sub-07 are ECoG; the rest are SEEG.
 
-## Recording parameters and directory layout
+## Privacy
 
-- `sub-01/ieeg/` .. `sub-23/ieeg/`: 23 continuous BrainVision iEEG recordings (`*_task-stroop_ieeg.vhdr`, `*_ieeg.eeg`, `*_ieeg.vmrk`, `*_ieeg.json`, `*_channels.tsv`) across 23 subjects, sampled at `500` Hz or `1000` Hz (`1` kHz) with per-recording channel counts of 32, 36, 47, 50, 54, 58, 59, 62, 79, 81, 84, 85, 91, 94, 105, 110, 112, 133, 137 channels (1,768 total channels: 331 ECoG and 1,437 bipolar SEEG).
-- `derivatives/neuralreport/`: automated signal quality summaries.
-- `code/`: conversion scripts (`code/convert_hoy.py`, `code/bv.py`), path notes (`code/PATHS.md`), and verification receipts (`code/receipts/`).
-- `participants.tsv`, `participants.json`, `dataset_description.json`, `LICENSE`, `CHANGES`: root BIDS metadata and official `CC-BY-4.0` licence text.
+Participants are identified only by `sub-` labels. The `[Comment]` section of all 23 `.vhdr` headers is empty. Earlier versions
+of these headers carried a source note with the surnames of the dataset authors, Hoy and Khan; those are not participant names.
 
-## BrainVision comment de-identification check
+## Ethics
 
-- All 23 `[Comment]` sections in `sub-01`..`sub-23` `*_ieeg.vhdr` files at HEAD are empty (`0` personal or name-like fields in current files).
-- The 46 name-like BrainVision comment flags reported in reachable history occurred in two prior historical revisions of the 23 `.vhdr` headers that cited the published dataset authors' surnames (`Hoy`, `Khan`) in conversion provenance lines; no participant names or personal identifiers exist in current or historical headers.
+The approval statement for this Stroop study is in Colin W. Hoy's dissertation (University of California, Berkeley, 2021,
+page 69, https://escholarship.org/uc/item/9132c4dr), written when the study had 17 patients:
+
+"Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research."
+
+## Licence and citation
+
+The data are shared under CC-BY-4.0, the licence of the Zenodo record. Please cite the dataset
+(https://doi.org/10.5281/zenodo.15795023) and the paper (https://doi.org/10.1016/j.isci.2025.113375).
