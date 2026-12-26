@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data (zenodo:15795023)",
-  "description": "Intracranial EEG (ECoG and stereo-EEG) recordings from 23 neurosurgical patients performing a color-word Stroop task. Recordings cover medial and lateral prefrontal cortex, with 1,768 channels (331 ECoG and 1,437 bipolar SEEG contacts) and about 7.1 hours of data. The dataset supports study of the neural dynamics of proactive and reactive cognitive control, and is a BIDS conversion of Zenodo record 15795023. Event markers/trial timing and contact coordinates were not released upstream, so no events.tsv or electrode coordinates are provided.",
-  "methods_description": "Patients undergoing clinical monitoring in the hospital performed a color-word Stroop behavioral task during breaks in treatment, after informed consent. iEEG was recorded at 500 or 1000 Hz with ECoG and SEEG contacts. Authors applied line-noise band-stop filtering using FieldTrip. Data were converted to continuous BrainVision files in BIDS.",
+  "description": "Intracranial EEG recordings from 23 neurosurgical patients performing a color-word Stroop task, with electrodes sampling medial and lateral prefrontal cortex. The dataset comprises 1,768 channels (331 ECoG contacts and 1,437 bipolar SEEG contacts), about 7.1 hours in total, recorded at UC Irvine and California Pacific Medical Center. It supports investigation of proactive and reactive cognitive control dynamics. This is a signal-identical BIDS conversion of Zenodo record 15795023.",
+  "methods_description": "Patients were monitored in hospital for about a week and performed a color-word Stroop task during breaks in clinical treatment after informed consent. Recordings used ECoG and SEEG electrodes at 500 or 1000 Hz. Authors' preprocessing consisted of line-noise band-stop filtering. Data were converted from FieldTrip structures to continuous BrainVision files.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -13,9 +13,6 @@
     }
   },
   "keywords": [
-    {
-      "term": "iEEG"
-    },
     {
       "term": "intracranial EEG"
     },
@@ -30,9 +27,6 @@
     },
     {
       "term": "cognitive control"
-    },
-    {
-      "term": "medial prefrontal cortex"
     },
     {
       "term": "Prefrontal Cortex",
@@ -87,5 +81,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "d30694e1b7963bae65b7d7e9f2cbcceedab56cfa92c295c953faeeb11076bea1"
+  "source_hash": "fe3c21a6603fedfb95145b44d9e3e060ac2cdfedb977f116052e79a7a39617ef"
 }
