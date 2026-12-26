@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "PRJ_Stroop Data",
-  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (ECoG and SEEG) from 23 patients with epilepsy performing a color-word Stroop task. It comprises 23 continuous recordings with 1,768 channels and about 7.1 hours of signal. The data support investigation of proactive and reactive cognitive control in medial and lateral prefrontal cortex.",
-  "methods_description": "Patients with epilepsy undergoing clinical monitoring named the ink color of the words BLUE, RED, GREEN or XXXX in congruent, neutral and incongruent trials, with the proportion of congruent trials varying between blocks. Recordings were acquired with a 256-channel Nihon Kohden Neurofax EEG-1200 system. The authors preprocessed them with FieldTrip (high-pass filtering, bipolar re-referencing for SEEG, common average for ECoG, 60 Hz band-stop filtering, resampling) and they were converted to BrainVision float32 files.",
+  "title": "PRJ_Stroop Data (zenodo:15795023)",
+  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (ECoG and SEEG) from 23 patients with epilepsy performing a color-word Stroop task. It contains 23 continuous recordings with 1,768 channels and about 7.1 hours of signal. The data accompany a study of proactive and reactive cognitive control in medial and lateral prefrontal cortex.",
+  "methods_description": "Recordings were acquired clinically with a 256-channel Nihon Kohden Neurofax EEG-1200 system at 500, 1000 or 5000 Hz. Patients named the ink color of the words BLUE, RED and GREEN or of XXXX, in congruent, neutral and incongruent trials, with the proportion of congruent trials varying between blocks. The authors preprocessed the data in FieldTrip with high-pass filtering, bipolar re-referencing for SEEG, common average re-referencing for ECoG, 60 Hz band-stop filtering and resampling. The released files were stored as 32-bit float BrainVision files.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -17,10 +17,10 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "stereo-EEG"
+      "term": "electrocorticography"
     },
     {
-      "term": "electrocorticography"
+      "term": "stereo-EEG"
     },
     {
       "term": "Stroop task"
@@ -29,9 +29,7 @@
       "term": "cognitive control"
     },
     {
-      "term": "Prefrontal Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
+      "term": "prefrontal cortex"
     },
     {
       "term": "Epilepsy",
@@ -86,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "f092d8f8ff4fa6f0e3962419275119a359cf708e7b7f2bb78bd951b027aef05d"
+  "source_hash": "87be76a9e81fcb5f38d7519216b72cb3814241b7d5e59ae84e2465b94b554f3e"
 }
