@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task",
-  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (ECoG and SEEG) from 23 patients with epilepsy performing a color-word Stroop task. It comprises 23 continuous recordings with 1,768 channels (331 ECoG, 1,437 SEEG) and about 7.1 hours of signal. The data accompany a study of proactive and reactive cognitive control in medial and lateral prefrontal cortex.",
-  "methods_description": "Patients were recorded during clinical monitoring with a 256-channel Nihon Kohden Neurofax EEG-1200 system. They named the ink color of the words BLUE, RED and GREEN, or of XXXX, in congruent, neutral and incongruent trials, with the proportion of congruent trials varying between blocks. The authors preprocessed the data before release with a FieldTrip pipeline: high-pass filtering, bipolar re-referencing for SEEG, common average re-referencing for ECoG, 60 Hz band-stop filtering and resampling. The released files were converted to BrainVision float32 format.",
+  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (1,768 ECoG and SEEG channels, about 7.1 hours) from 23 patients with epilepsy performing a color-word Stroop task. The recordings support investigation of proactive and reactive cognitive control in medial and lateral prefrontal cortex. Data were preprocessed by the original authors (filtering, re-referencing, line-noise removal, resampling) and converted from the Zenodo release to BrainVision format.",
+  "methods_description": "Patients were recorded at UC Irvine Medical Center and California Pacific Medical Center using a 256-channel Nihon Kohden Neurofax EEG-1200 system while naming the ink color of the words BLUE, RED, GREEN or XXXX in congruent, neutral and incongruent trials, with block-wise variation in the proportion of congruent trials. Signals were high-pass filtered at 0.5 Hz, re-referenced (bipolar for SEEG, common average for ECoG), band-stop filtered at 60 Hz and its harmonics, and resampled to 1000 or 500 Hz.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -17,12 +17,10 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "Electrocorticography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D000069280"
+      "term": "electrocorticography"
     },
     {
-      "term": "stereoelectroencephalography"
+      "term": "stereo-EEG"
     },
     {
       "term": "Stroop task"
@@ -31,9 +29,7 @@
       "term": "cognitive control"
     },
     {
-      "term": "Prefrontal Cortex",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
+      "term": "prefrontal cortex"
     },
     {
       "term": "Epilepsy",
@@ -88,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "ee2c241ca947cb1d571e187562b4f9eeafbb7bd20408f7f4ca9c090814d1253a"
+  "source_hash": "6e86029b7d42f002e5c079919ddc857c17d20759e217e0564925a0b07e390d66"
 }
