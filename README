@@ -57,6 +57,8 @@ the number of rows in its `_channels.tsv`.
 - **Events:** the release has no event markers or trial timing, so there are no `events.tsv` files. The `.vmrk` files hold
   only the start-of-recording marker.
 - **Coordinates:** the release has no contact positions, so the coordinates in `_electrodes.tsv` are `n/a`.
+- **Regions:** the paper analyzes electrodes in dorsomedial and dorsolateral prefrontal cortex. The tables here do not mark which
+  channels these are.
 - **Units:** the release does not state a unit, so `_channels.tsv` and the `.vhdr` headers both give `n/a`. The values are
   not on one scale: in sub-16, sub-21 and sub-22 they are about a million times smaller than in the other 20 recordings.
   Normalise each recording before comparing amplitudes.
