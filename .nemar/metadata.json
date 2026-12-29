@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task",
-  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (1,768 ECoG and SEEG channels, about 7.1 hours) from 23 patients with epilepsy performing a color-word Stroop task. The recordings support investigation of proactive and reactive cognitive control in medial and lateral prefrontal cortex. Data were preprocessed by the original authors (filtering, re-referencing, line-noise removal, resampling) and converted from the Zenodo release to BrainVision format.",
-  "methods_description": "Patients were recorded at UC Irvine Medical Center and California Pacific Medical Center using a 256-channel Nihon Kohden Neurofax EEG-1200 system while naming the ink color of the words BLUE, RED, GREEN or XXXX in congruent, neutral and incongruent trials, with block-wise variation in the proportion of congruent trials. Signals were high-pass filtered at 0.5 Hz, re-referenced (bipolar for SEEG, common average for ECoG), band-stop filtered at 60 Hz and its harmonics, and resampled to 1000 or 500 Hz.",
+  "description": "Preprocessed intracranial EEG (ECoG and SEEG) recordings from 23 patients with epilepsy performing a color-word Stroop task. The dataset has 1,768 channels and about 7.1 hours of signal. It accompanies a study of proactive and reactive cognitive control in medial and lateral prefrontal cortex. It is a BIDS conversion of the authors' Zenodo release of FieldTrip-preprocessed data.",
+  "methods_description": "Patients with epilepsy undergoing clinical monitoring named the ink color of the words BLUE, RED and GREEN or of XXXX. Trials were congruent, neutral or incongruent, and the proportion of congruent trials varied between blocks. Recordings were acquired with a 256-channel Nihon Kohden Neurofax EEG-1200 system. The authors then preprocessed them with a 0.5 Hz high-pass filter, bipolar re-referencing for SEEG and common average re-referencing for ECoG, 60 Hz line-noise band-stop filtering and resampling. The released files are at 1000 Hz or 500 Hz.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -20,7 +20,7 @@
       "term": "electrocorticography"
     },
     {
-      "term": "stereo-EEG"
+      "term": "stereoelectroencephalography"
     },
     {
       "term": "Stroop task"
@@ -84,5 +84,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "6e86029b7d42f002e5c079919ddc857c17d20759e217e0564925a0b07e390d66"
+  "source_hash": "e2220da1f380280229b980e84f9de528679a99a65917ae12aee88224a3877495"
 }
