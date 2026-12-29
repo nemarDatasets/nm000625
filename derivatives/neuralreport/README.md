@@ -1,6 +1,6 @@
 # NeuralReport Quality Control & Feasibility Report
 
-Automated signal quality and feasibility summary for `PRJ_Stroop Data`.
+Automated signal quality and feasibility summary for `PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task`.
 
 - **QC Status**: PASSED
 - **Modality**: IEEG

@@ -1,4 +1,4 @@
-# PRJ_Stroop Data (zenodo:15795023)
+# PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task
 
 ## Overview
 
@@ -49,7 +49,8 @@ The conversion (`code/convert_hoy.py`) stored the released values as 32-bit floa
 - `derivatives/neuralreport/`: automated signal quality report.
 - `code/`: conversion scripts and check notes.
 
-Recordings have between 32 and 137 channels; `participants.tsv` gives the channel count and duration of each.
+Recordings have between 32 and 137 channels (median 79), counted as the rows of each `_channels.tsv`; the BrainVision headers give the same
+numbers. `participants.tsv` gives the channel count and duration of each.
 
 ## Limitations
 
