@@ -49,8 +49,8 @@ The conversion (`code/convert_hoy.py`) stored the released values as 32-bit floa
 - `derivatives/neuralreport/`: automated signal quality report.
 - `code/`: conversion scripts and check notes.
 
-Recordings have between 32 and 137 channels (median 79), counted as the rows of each `_channels.tsv`; the BrainVision headers give the same
-numbers. `participants.tsv` gives the channel count and duration of each.
+The number of channels differs between recordings. `participants.tsv` gives the channel count and duration of each one; the count is
+the number of rows in its `_channels.tsv`.
 
 ## Limitations
 
@@ -61,7 +61,7 @@ numbers. `participants.tsv` gives the channel count and duration of each.
   not on one scale: in sub-16, sub-21 and sub-22 they are about a million times smaller than in the other 20 recordings.
   Normalise each recording before comparing amplitudes.
 - **Channel types:** the release does not state them. They come from the probe types in the authors' code. All channels of
-  sub-01, sub-05 and sub-10 and 83 of the 91 channels of sub-07 are ECoG; the rest are SEEG.
+  sub-01, sub-05 and sub-10 and most channels of sub-07 are ECoG; the rest are SEEG. `_channels.tsv` gives the type of each channel.
 
 ## Privacy
 

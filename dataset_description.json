@@ -2,7 +2,7 @@
   "Name": "PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task",
   "BIDSVersion": "1.10.0",
   "DatasetType": "derivative",
-  "Version": "1.0.10",
+  "Version": "1.0.11",
   "License": "CC-BY-4.0",
   "Authors": [
     "Colin W. Hoy",

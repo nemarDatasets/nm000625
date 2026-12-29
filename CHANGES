@@ -1,5 +1,8 @@
+1.0.11	2026-12-29
+	- README: channel counts are given per recording in participants.tsv only. No recording changed.
+
 1.0.10	2026-12-29
-	- Name: kept the title of the source and added what the data are. README: how channels are counted. No recording changed.
+	- Name and README heading: the title set in 1.0.9 is replaced by the title of the source with a description of the data. No recording changed.
 
 1.0.9	2026-12-26
 	- Set Name to the reviewer-quoted title 'PRJ_Stroop Data (zenodo:15795023)' in dataset_description.json and the README heading.
