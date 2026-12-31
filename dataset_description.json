@@ -35,5 +35,6 @@
   "Acknowledgements": "BIDS conversion of Zenodo record 15795023 (doi:10.5281/zenodo.15795023, 'PRJ_Stroop Data'), which accompanies Khan, Hoy et al. (2025), iScience, doi:10.1016/j.isci.2025.113375.",
   "EthicsApprovals": [
     "Patients were observed in the hospital for approximately a week, and those willing to participate performed a color-word Stroop behavioral task during breaks in their clinical treatment and after informed consent was obtained according to experimental protocols approved by the University of California, Berkeley, University of California, Irvine, and California Pacific Medical Center Committees on Human Research."
-  ]
+  ],
+  "DatasetDOI": "10.82901/nemar.nm000625"
 }
