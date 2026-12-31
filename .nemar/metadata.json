@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "PRJ_Stroop Data: intracranial EEG (ECoG and SEEG) of 23 patients with epilepsy during a Stroop task",
-  "description": "Preprocessed intracranial EEG (ECoG and SEEG) recordings from 23 patients with epilepsy performing a color-word Stroop task. The dataset has 1,768 channels and about 7.1 hours of signal. It accompanies a study of proactive and reactive cognitive control in medial and lateral prefrontal cortex. It is a BIDS conversion of the authors' Zenodo release of FieldTrip-preprocessed data.",
-  "methods_description": "Patients with epilepsy undergoing clinical monitoring named the ink color of the words BLUE, RED and GREEN or of XXXX. Trials were congruent, neutral or incongruent, and the proportion of congruent trials varied between blocks. Recordings were acquired with a 256-channel Nihon Kohden Neurofax EEG-1200 system. The authors then preprocessed them with a 0.5 Hz high-pass filter, bipolar re-referencing for SEEG and common average re-referencing for ECoG, 60 Hz line-noise band-stop filtering and resampling. The released files are at 1000 Hz or 500 Hz.",
+  "description": "A derivative BIDS dataset of preprocessed intracranial EEG (ECoG and SEEG) from 23 patients with epilepsy performing a color-word Stroop task. It comprises 23 continuous recordings with 1,768 channels (331 ECoG, 1,437 SEEG) and about 7.1 hours of signal. The data accompany a study of proactive and reactive cognitive control dynamics in medial and lateral prefrontal cortex.",
+  "methods_description": "Patients named the ink color of the words BLUE, RED and GREEN or of XXXX, in congruent, neutral or incongruent trials, with the proportion of congruent trials varying between blocks. Recordings were acquired with a 256-channel Nihon Kohden Neurofax EEG-1200 system. The authors preprocessed the data before release: high-pass filtering at 0.5 Hz, bipolar re-referencing for SEEG and common average re-referencing for ECoG, 60 Hz harmonic band-stop filtering, and resampling to 1000 or 500 Hz. The released values were converted to BrainVision float32 files.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -17,10 +17,12 @@
       "term": "intracranial EEG"
     },
     {
-      "term": "electrocorticography"
+      "term": "Electrocorticography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D000069280"
     },
     {
-      "term": "stereoelectroencephalography"
+      "term": "stereo-EEG"
     },
     {
       "term": "Stroop task"
@@ -29,7 +31,9 @@
       "term": "cognitive control"
     },
     {
-      "term": "prefrontal cortex"
+      "term": "Prefrontal Cortex",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D017397"
     },
     {
       "term": "Epilepsy",
@@ -71,7 +75,7 @@
     "ieeg"
   ],
   "sizes": [
-    "6.74 GB (47 files)"
+    "6.74 GB (24 files)"
   ],
   "formats": [
     ".eeg",
@@ -84,5 +88,5 @@
     ".vmrk",
     ".yml"
   ],
-  "source_hash": "e2220da1f380280229b980e84f9de528679a99a65917ae12aee88224a3877495"
+  "source_hash": "49991dadedefc6e9d8d3a1e842f31a2b66d8695e704f7b49decb68254f3df2b6"
 }
